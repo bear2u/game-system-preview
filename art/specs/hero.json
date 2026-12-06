@@ -1,0 +1,11 @@
+{
+  "name": "hero",
+  "subject": "a small young adventurer, full body",
+  "identity": "chibi proportions (head about one third of body height), round friendly face with big dark eyes, wearing a bright orange hood with two short pointed ear flaps on top, a long teal scarf whose two ends trail behind, a cream tunic with a brown belt, short brown trousers, chunky dark brown boots, holding a small plain wooden short sword in the front hand",
+  "pose": "neutral ready stance, feet slightly apart, knees a little bent",
+  "facing": "right",
+  "class": "hero",
+  "finish": "hd",
+  "genre": "a bright side-scrolling 2D platformer",
+  "opaque_parts": "scarf, hood, sword"
+}

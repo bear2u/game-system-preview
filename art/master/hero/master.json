@@ -1,0 +1,170 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "0.5.0"
+  },
+  "created": "2026-12-06T03:30:21.797Z",
+  "name": "hero",
+  "subject": "a small young adventurer, full body",
+  "identity_recap": "small young adventurer, full body (chibi proportions (head about one third of body height), round friendly face with big dark eyes, wearing a bright orange hood with two short pointed ear flaps on top, a long teal scarf whose two ends trail behind, a cream tunic with a brown belt, short brown trousers, chunky dark brown boots, holding a small plain wooden short sword in the front hand)",
+  "facing": "right",
+  "view": "side view (profile to three-quarter)",
+  "finish": "hd",
+  "class": "hero",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 788,
+    "top_margin_px": 138,
+    "lead_px": 0,
+    "preset": "hero",
+    "subject_bbox": [
+      114,
+      138,
+      911,
+      926
+    ],
+    "anchor": [
+      543.5,
+      926.0
+    ],
+    "opaque_area_px": 274200,
+    "width_limited": false
+  },
+  "key": "#FF00FF",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "6741d676367a3a0455c9e32d96e7b024db54cd28e0af9c96979294fe1b4c5252",
+      "bytes": 497176,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "003fbb880c75354ce7fa0e564e029a3f458ed740ec0a328b44fa1736acd47c84",
+      "bytes": 578012,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.png",
+      "sha256": "bf7ace399ceee6aa599302191e9acd35a7199bf2fc2d1df3488284882df03b84",
+      "bytes": 1586527,
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "d283cbdf0677dd66c623b0c4e8933e4aa3a9fe4163ec3becd2d24985be8ebcf7",
+      "bytes": 1306
+    },
+    "prompt": {
+      "path": "prompt.txt",
+      "sha256": "7fe16d5c8cd6a54f3d58f83927dcde093d451fa3c01b7319836a8b815c50d4f6",
+      "bytes": 1832
+    }
+  },
+  "references": [],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_subject_bbox": [
+      96,
+      154,
+      1100,
+      1147
+    ],
+    "crop_box": [
+      90,
+      148,
+      1106,
+      1153
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.7935548841893253,
+    "offset": [
+      37.45417925478347,
+      15.792547834843901
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "lanczos",
+    "premultiplied": true,
+    "alpha_floor_px": 4351,
+    "subject_parts": 1,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      255,
+      0,
+      255
+    ]
+  },
+  "route": "local:codex-cli",
+  "provenance": {
+    "command": "generate",
+    "run": "../hero-gen",
+    "take": 2,
+    "source_name": "generated.png",
+    "source_sha256": "bf7ace399ceee6aa599302191e9acd35a7199bf2fc2d1df3488284882df03b84",
+    "media": {
+      "status": "ok",
+      "route": "local:codex-cli",
+      "sha256": "bf7ace399ceee6aa599302191e9acd35a7199bf2fc2d1df3488284882df03b84",
+      "estimateUsd": 0.0,
+      "kind": "image",
+      "label": "Codex (local CLI)",
+      "model": "codex-image_gen",
+      "verifiedBefore": true
+    },
+    "media_cli_source": "sibling",
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        251.0,
+        4.0,
+        250.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.7207907582498365,
+      "distance_from_declared": 7.55
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.017051604682283412,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 437906
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

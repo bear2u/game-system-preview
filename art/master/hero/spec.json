@@ -1,0 +1,22 @@
+{
+  "schema": "generate2dsprite.master_spec.v1",
+  "name": "hero",
+  "subject": "a small young adventurer, full body",
+  "identity": "chibi proportions (head about one third of body height), round friendly face with big dark eyes, wearing a bright orange hood with two short pointed ear flaps on top, a long teal scarf whose two ends trail behind, a cream tunic with a brown belt, short brown trousers, chunky dark brown boots, holding a small plain wooden short sword in the front hand",
+  "pose": "neutral ready stance, feet slightly apart, knees a little bent",
+  "recap": "small young adventurer, full body (chibi proportions (head about one third of body height), round friendly face with big dark eyes, wearing a bright orange hood with two short pointed ear flaps on top, a long teal scarf whose two ends trail behind, a cream tunic with a brown belt, short brown trousers, chunky dark brown boots, holding a small plain wooden short sword in the front hand)",
+  "facing": "right",
+  "facing_parts": null,
+  "view": null,
+  "class": "hero",
+  "finish": "hd",
+  "key": "#FF00FF",
+  "genre": "a bright side-scrolling 2D platformer",
+  "pronoun": "they",
+  "identity_ref": null,
+  "style_ref": null,
+  "allowed_text": null,
+  "extra_bans": [],
+  "opaque_parts": "scarf, hood, sword",
+  "extra": null
+}

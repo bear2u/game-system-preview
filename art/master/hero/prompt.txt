@@ -1,0 +1,9 @@
+Create exactly ONE square image (1024x1024).
+
+Style: premium HD 2D game art for a bright side-scrolling 2D platformer: a clean, high-resolution hand-painted sprite illustration with crisp sharp edges, a clean dark outline, rich but controlled colours, cel shading with soft highlights and clear light and shadow shapes, fine readable detail, no blur, no photo-realism, no 3D render look. No text, no letters, no numbers, no logo, no watermark, no signature, no UI, no border, no frame, no grid.
+
+Subject: a small young adventurer, full body, side view (profile to three-quarter), clearly FACING RIGHT: their face, gaze and chest turn toward the RIGHT edge of the image; forward is RIGHT and their back is toward the LEFT edge. Chibi proportions (head about one third of body height), round friendly face with big dark eyes, wearing a bright orange hood with two short pointed ear flaps on top, a long teal scarf whose two ends trail behind, a cream tunic with a brown belt, short brown trousers, chunky dark brown boots, holding a small plain wooden short sword in the front hand. Neutral ready stance, feet slightly apart, knees a little bent.
+
+Size and position: one single figure, the top of the figure (including hair, headgear, raised weapons and effects) about 14 percent below the top edge of the canvas and its lowest point about 14 percent above the bottom edge (the figure about 72 percent of the canvas height), centred horizontally, generous empty magenta margin on every side, nothing touching or crossing the edges. The whole figure (scarf, hood, sword) is drawn with solid, fully opaque pixels: no transparency, no semi-transparent glow, no soft aura, nothing blended with the background.
+
+Background: solid flat pure magenta #FF00FF everywhere outside the character, no shadow, no ground, no glow on the background.

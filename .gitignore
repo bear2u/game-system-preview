@@ -1,0 +1,11 @@
+# 녹화 중간 프레임
+.frames/
+node_modules/
+.DS_Store
+# 로컬 도구 상태 (생성 경로 진단, 디자인 게이트 영수증, 로컬 실행 설정)
+.forge/
+.ds-receipts/
+.claude/
+# 스프라이트 생성 중간 결과: 후보 컷과 로그. 승인된 마스터(art/master/hero, blob)만 남긴다
+art/*.log
+art/master/*-gen/

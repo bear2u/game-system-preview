@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>게임 필 실험 노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;600;800&display=swap">
+<style>
+/* VOICE everyday: 배우는 사람을 위한 실험 노트, 밝고 또렷하게
+   IDEA 데모 GIF 속 2D 플랫포머 세계(하늘, 언덕, 풀, 흙)가 그대로 페이지의 지면이 된다
+   PICTURE 위쪽 하늘 띠 위의 주인공 스프라이트와 바로 이어지는 OFF/ON GIF 카드들
+   COLOUR 하늘, 풀, 흙, 잉크, OFF 빨강 / ON 초록 (데모 팔레트 그대로)
+   TYPE Do Hyeon(게임 간판 글씨) + Noto Sans KR
+   LAYOUT 하늘 띠에 제목과 숫자, 풀선 아래로 필터와 2열 카드; 900px 아래 1열 */
+:root{color-scheme:light dark}
+:root{--bg:light-dark(#ffffff,#13161c)}
+:root{--ink:light-dark(#1b1f27,#eef1f5)}
+:root{--mute:light-dark(#4a5261,#a9b1bf)}
+:root{--card:light-dark(#f4f7fa,#1c2028)}
+:root{--line:light-dark(#dde3ea,#2c323d)}
+:root{--sky1:light-dark(#8fd3ff,#0f1c3d)}
+:root{--sky2:light-dark(#e8f7ff,#24406e)}
+:root{--hill1:light-dark(#b9e3c6,#1f3a3a)}
+:root{--hill2:light-dark(#94d1a4,#25483a)}
+:root{--grass:#6cc04a}
+:root{--dirt:#8a5a3b}
+:root{--dirt-ink:#ffffff}
+:root{--dirt-mute:#f1e2d6}
+:root{--gif-bg:#1b1f27}
+:root{--on:#30a46c}
+:root{--real:#3e63dd}
+:root{--real-ink:#ffffff}
+:root{--sim:#ffb224}
+:root{--sim-ink:#1b1f27}
+:root{--concept:light-dark(#646b78,#9aa1ad)}
+:root{--concept-ink:light-dark(#ffffff,#13161c)}
+:root{--font-d:"Do Hyeon","Noto Sans KR",sans-serif}
+:root{--font-t:"Noto Sans KR",system-ui,sans-serif}
+:root{--fs-h1:clamp(34px,5.4vw,52px)}
+:root{--fs-h2:clamp(28px,3.6vw,38px)}
+:root{--fs-h3:24px}
+:root{--fs-h3s:21px}
+:root{--fs-h4:20px}
+:root{--fs-num:clamp(30px,4vw,40px)}
+:root{--fs-l:17px}
+:root{--fs-b:16px}
+:root{--fs-m:15px}
+:root{--fs-s:14px}
+:root{--fs-xs:13px}
+:root{--sp-1:4px}
+:root{--sp-2:8px}
+:root{--sp-3:12px}
+:root{--sp-4:16px}
+:root{--sp-5:20px}
+:root{--sp-6:28px}
+:root{--sp-7:44px}
+:root{--gutter:max(5vw,16px)}
+:root{--band-y:clamp(28px,4vw,56px)}
+:root{--r-s:6px}
+:root{--r-m:8px}
+:root{--r-l:12px}
+:root{--r-pill:999px}
+:root{--tap:40px}
+:root{--tap-s:34px}
+:root{--hero-w:clamp(70px,9vw,104px)}
+:root{--ground:34px}
+:root{--grass-h:10px}
+:root{--hills-h:120px}
+:root{--bar-h:34px}
+:root{--sbar-h:10px}
+:root{--sbar-w:420px}
+:root{--sw:12px}
+:root{--dot:8px}
+:root{--rule:3px}
+:root{--max:1240px}
+:root{--name-col:minmax(9em,13em)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:128px} /* ds-allow-hardcode: 고정 필터 막대 높이만큼 */
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-b)/1.6 var(--font-t);overflow-x:clip}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--font-d);font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:var(--fs-h1)}
+h2{font-size:var(--fs-h2)}
+h3{font-size:var(--fs-h3)}
+.wrap{max-width:var(--max);margin:0 auto}
+.band{padding-block:var(--band-y);padding-inline:var(--gutter)}
+.sky{position:relative;background:linear-gradient(var(--sky1),var(--sky2));padding-bottom:0;overflow:hidden}
+.sky svg.hills{position:absolute;left:0;right:0;bottom:var(--ground);width:100%;height:var(--hills-h)}
+.sky .ground{position:relative;height:var(--ground);background:var(--dirt);border-top:var(--grass-h) solid var(--grass);margin-inline:calc(-1*var(--gutter))}
+.head{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-5);align-items:end;padding-bottom:var(--sp-1)}
+.lead{font-size:var(--fs-l);max-width:62ch;margin:var(--sp-3) 0 0}
+.hero{width:var(--hero-w);margin-bottom:-2px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.18))} /* ds-allow-hardcode: 스프라이트 그림자 */
+.nums{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-6);margin:var(--sp-5) 0 var(--sp-6);padding:0;list-style:none}
+.nums li{display:flex;flex-direction:column}
+.nums b{font:400 var(--fs-num)/1 var(--font-d)}
+.nums span{font-size:var(--fs-s);color:var(--mute)}
+nav.toc{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);font-size:var(--fs-m)}
+nav.toc a{color:var(--ink);font-weight:600}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(var(--sp-1));border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;padding:var(--sp-2) var(--gutter)}
+.chip{font:600 var(--fs-m) var(--font-t);min-height:var(--tap);padding:var(--sp-1) var(--sp-4);border-radius:var(--r-pill);border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.copy:focus-visible,input:focus-visible,summary:focus-visible{outline:var(--rule) solid var(--real);outline-offset:2px} /* ds-allow-hardcode: 포커스 링 간격 */
+#q{font:var(--fs-b) var(--font-t);min-height:var(--tap);padding:var(--sp-1) var(--sp-3);border-radius:var(--r-m);border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 12em;max-width:20em}
+.count{font-size:var(--fs-s);color:var(--mute);margin-left:auto}
+.legend{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);font-size:var(--fs-s);margin:0 0 var(--sp-5)}
+.legend span{display:inline-flex;gap:var(--sp-2);align-items:center}
+.sw{width:var(--sw);height:var(--sw);border-radius:var(--r-s);display:inline-block;flex:none}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-6)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;display:flex;flex-direction:column}
+.card img{display:block;width:100%;height:auto;aspect-ratio:640/204;background:var(--gif-bg)}
+.card .body{padding:var(--sp-4) var(--sp-4) var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2);flex:1}
+.card .top{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);align-items:center}
+.cat{font-size:var(--fs-s);color:var(--mute)}
+.kind{font-size:var(--fs-xs);font-weight:600;padding:0 var(--sp-2);border-radius:var(--r-s);white-space:nowrap}
+.kind.real{background:var(--real);color:var(--real-ink)}
+.kind.sim{background:var(--sim);color:var(--sim-ink)}
+.kind.concept{background:var(--concept);color:var(--concept-ink)}
+.card p{margin:0}
+.lbl{font-weight:800;font-size:var(--fs-s);display:block}
+.watch{border-left:var(--rule) solid var(--on);padding-left:var(--sp-3)}
+.ask{display:flex;gap:var(--sp-3);align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-m);padding:var(--sp-3)}
+.ask p{flex:1}
+.copy{font:600 var(--fs-xs) var(--font-t);min-height:var(--tap-s);padding:var(--sp-1) var(--sp-3);border-radius:var(--r-s);border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+details{font-size:var(--fs-s);color:var(--mute);margin-top:auto}
+summary{cursor:pointer;min-height:var(--tap-s)}
+details code{font-size:var(--fs-xs);overflow-wrap:anywhere;color:var(--ink)}
+details ul{margin:var(--sp-1) 0 0;padding-left:var(--sp-4)}
+.empty{padding:var(--sp-7) 0;color:var(--mute)}
+.dirt{background:var(--dirt);color:var(--dirt-ink)}
+.dirt .mute{color:var(--dirt-mute)}
+.intro{max-width:70ch;margin:var(--sp-3) 0 0}
+.total{display:flex;height:var(--bar-h);border-radius:var(--r-m);overflow:hidden;margin:var(--sp-5) 0 var(--sp-2)}
+.total div{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:var(--fs-s);white-space:nowrap;overflow:hidden}
+.totalTxt{margin:0;font-size:var(--fs-s)}
+.rows{display:grid}
+.row{display:grid;grid-template-columns:var(--name-col) minmax(0,1fr);gap:var(--sp-2) var(--sp-5);align-items:start;padding-block:var(--sp-3);border-top:1px solid var(--line)}
+.row h3{font-size:var(--fs-h3s)}
+.row .n{font-size:var(--fs-s);color:var(--mute)}
+.sbar{display:flex;height:var(--sbar-h);border-radius:var(--r-s);overflow:hidden;margin:var(--sp-2) 0;max-width:var(--sbar-w)}
+.terms{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-2)}
+.t{font-size:var(--fs-xs);padding:0 var(--sp-2);border-radius:var(--r-s);border:1px solid var(--line);background:var(--card)}
+.t::before{content:"";display:inline-block;width:var(--dot);height:var(--dot);border-radius:2px;margin-right:var(--sp-1)} /* ds-allow-hardcode: 작은 점 모서리 */
+.t.real::before{background:var(--real)}
+.t.sim::before{background:var(--sim)}
+.t.concept::before{background:var(--concept)}
+.next{margin-top:var(--sp-7)}
+.scroll{overflow-x:auto;margin-top:var(--sp-4)}
+table{border-collapse:collapse;width:100%;font-size:var(--fs-m)}
+th,td{text-align:left;padding:var(--sp-2) var(--sp-3);border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:var(--fs-s);color:var(--mute);font-weight:600}
+#plan td:first-child{white-space:nowrap;font-weight:600}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#method{border-top:1px solid var(--line)}
+.route{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:var(--sp-3);margin:var(--sp-5) 0 var(--sp-6);padding:0;list-style:none}
+.route li{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:var(--sp-3) var(--sp-4);font-size:var(--fs-m)}
+.route b{display:block;font:400 var(--fs-h4) var(--font-d);margin-bottom:var(--sp-1)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-6)}
+.two ul{margin:var(--sp-2) 0 0;padding-left:var(--sp-5)}
+.two li{margin-bottom:var(--sp-1)}
+footer{font-size:var(--fs-s);color:var(--mute);margin-top:var(--sp-7)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}} /* ds-allow-hardcode: 중단점 */
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}} /* ds-allow-hardcode: 중단점 */
+@media(max-width:600px){.row,.head{grid-template-columns:minmax(0,1fr)}.hero{display:none}} /* ds-allow-hardcode: 중단점 */
+@media(max-width:600px){table{font-size:var(--fs-xs)}th,td{padding:var(--sp-1)}.stack thead{display:none}.stack tr{display:grid;padding-block:var(--sp-2);border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:var(--sp-3);border:0;padding:var(--sp-1) 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mute);flex:none}} /* ds-allow-hardcode: 중단점 */
+</style>
+</head>
+<body>
+<header class="band sky">
+  <svg class="hills" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 Q150 10 300 60 T600 50 T900 40 T1200 60 V120 H0Z" fill="var(--hill1)"/><path d="M0 95 Q200 50 420 90 T820 80 T1200 85 V120 H0Z" fill="var(--hill2)"/></svg>
+  <div class="wrap head">
+    <div>
+      <h1>게임 필 용어, 2D로 직접 돌려 본 실험 노트</h1>
+      <p class="lead">용어마다 작은 2D 게임 장면을 만들고, 똑같은 입력을 기능을 끈 화면(OFF)과 켠 화면(ON)에 동시에 넣어 녹화했습니다. 차이는 GIF 아래 “GIF에서 볼 것”에 적었습니다.</p>
+      <ul class="nums" id="nums"></ul>
+      <nav class="toc"><a href="#feel">게임 필 데모</a><a href="#roadmap">나머지 용어 분류</a><a href="#method">만든 방법과 한계</a></nav>
+    </div>
+    <img class="hero" src="hero.png" width="89" height="88" alt="데모 주인공 스프라이트">
+  </div>
+  <div class="ground"></div>
+</header>
+
+<div class="bar" id="feel">
+  <div class="wrap" role="group" aria-label="데모 거르기">
+    <button class="chip" data-k="all" aria-pressed="true">전체</button>
+    <button class="chip" data-k="real" aria-pressed="false">실제 동작</button>
+    <button class="chip" data-k="sim" aria-pressed="false">시뮬레이션</button>
+    <button class="chip" data-k="concept" aria-pressed="false">개념 시각화</button>
+    <input id="q" type="search" placeholder="용어 검색 (예: 점프, 카메라)" aria-label="용어 검색">
+    <span class="count" id="count"></span>
+  </div>
+</div>
+
+<main>
+<section class="band"><div class="wrap">
+  <div class="legend">
+    <span><i class="sw" style="background:var(--real)"></i>실제 동작: 2D 게임 코드에서 그 기능이 실제로 돌아간다</span>
+    <span><i class="sw" style="background:var(--sim)"></i>시뮬레이션: 원리를 2D로 줄여 흉내 냈다(네트워크 지연, 진동 등)</span>
+    <span><i class="sw" style="background:var(--concept)"></i>개념 시각화: 감각 자체는 GIF에 담기지 않아 그래프로 보여 준다</span>
+  </div>
+  <div class="grid" id="cards"></div>
+  <p class="empty" id="empty" hidden>맞는 용어가 없습니다. 검색어를 지우거나 다른 분류를 골라 보세요.</p>
+</div></section>
+
+<section class="band dirt" id="roadmap"><div class="wrap">
+  <h2>나머지 270개 용어: 2D로 얼마나 보여 줄 수 있나</h2>
+  <p class="intro">아직 만들지 않은 카테고리를 같은 기준으로 나눴습니다. 계획 단계의 분류라서, 만들어 보면 바뀌는 항목이 있을 수 있습니다.</p>
+  <div class="total" id="total"></div>
+  <p class="mute totalTxt" id="totalTxt"></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="rows" id="rows"></div>
+  <h2 class="next">이어서 만든다면</h2>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>분류</th><th>개수</th><th>결과물</th><th>예상 작업량</th></tr></thead>
+    <tbody id="plan"></tbody>
+  </table>
+  </div>
+</div></section>
+
+<section class="band" id="method"><div class="wrap">
+  <h2>만든 방법과 한계</h2>
+  <ol class="route">
+    <li><b>에셋</b>/generate2dsprite로 주인공과 젤리 마스터 이미지를 만들고(로컬 Codex CLI 경로, 각 2컷 중 선택) 게임 크기로 줄였습니다.</li>
+    <li><b>테스트 먼저</b>점프·중력·카메라·IK·네트워크 예측 같은 핵심 동작을 node:test로 먼저 쓰고 통과할 만큼만 구현했습니다.</li>
+    <li><b>같은 입력</b>60Hz 고정 시간 단계로 돌려, 같은 스크립트 입력이 OFF와 ON 화면에 똑같이 들어갑니다.</li>
+    <li><b>녹화</b>헤드리스 Chromium에서 프레임을 뽑고 ffmpeg로 GIF를 만들었습니다. 일부 순간은 0.5배·0.25배 슬로모입니다.</li>
+    <li><b>눈으로 확인</b>모든 GIF를 프레임 시트로 펼쳐 OFF와 ON 차이가 실제로 보이는지 확인했습니다.</li>
+  </ol>
+  <div class="two">
+    <div><h3>믿어도 되는 것</h3><ul>
+      <li>“실제 동작” 카드의 ON/OFF 차이는 게임 코드의 설정값 하나를 바꾼 결과이고, 대부분 자동 테스트가 그 동작을 검증합니다(카드의 “검증 테스트”).</li>
+      <li>같은 입력, 같은 시작 위치라서 결과 차이는 기능 차이에서만 나옵니다.</li>
+    </ul></div>
+    <div><h3>주의할 것</h3><ul>
+      <li>소리와 진동은 GIF에 담기지 않습니다. 피드백 레이어링·햅틱·적응형 트리거는 아이콘과 그래프로 대신 보여 줍니다.</li>
+      <li>모션 매칭·IK·래그돌은 이미지 스프라이트가 아니라 코드로 그린 인형입니다.</li>
+      <li>행동 예고의 “플레이어”는 신호를 보고 0.33초 뒤에 점프하는 가상의 사람입니다. 감도 곡선은 두 화면에 미리 정한 똑같은 스틱 입력을 넣었습니다.</li>
+      <li>클라이언트 측 예측은 한 페이지 안에서 왕복 400ms 지연을 흉내 낸 것이지 실제 서버가 아닙니다.</li>
+    </ul></div>
+  </div>
+  <footer id="foot"></footer>
+</div></section>
+</main>
+
+<script>
+{
+const DATA = /*DATA*/null;
+const KIND = { real: '실제 동작', sim: '시뮬레이션', concept: '개념 시각화' };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const all = [...DATA.feel.map((t) => ({ ...t, cat: '게임 필' })), ...DATA.extra];
+const tally = (list) => list.reduce((a, t) => (a[t.kind]++, a), { real: 0, sim: 0, concept: 0 });
+const ft = tally(all);
+const roadAll = DATA.roadmap.flatMap((c) => c.items);
+const rt = tally(roadAll);
+document.getElementById('nums').innerHTML = [
+  [all.length, '개 용어를 GIF로'],
+  [ft.real, '실제 동작'],
+  [ft.sim + ft.concept, '시뮬레이션·시각화'],
+  [DATA.tests, '자동 테스트 통과'],
+  [roadAll.length, '남은 용어 분류'],
+].map(([n, l]) => `<li><b>${n}</b><span>${esc(l)}</span></li>`).join('');
+
+const card = (t, i) => `<article class="card" data-k="${t.kind}" data-s="${esc((t.term + ' ' + t.def + ' ' + t.cat).toLowerCase())}">
+  <img src="gifs/${esc(t.demo)}.gif" width="640" height="204" loading="${i < 2 ? 'eager' : 'lazy'}" alt="${esc(t.term)} OFF와 ON 비교 GIF">
+  <div class="body">
+    <div class="top"><h3>${esc(t.term)}</h3><span class="kind ${t.kind}">${KIND[t.kind]}</span><span class="cat">${esc(t.cat)}</span></div>
+    <p>${esc(t.def)}</p>
+    <p class="watch"><span class="lbl">GIF에서 볼 것</span>${esc(t.watch)}</p>
+    <div class="ask"><p><span class="lbl">${t.ask ? 'AI에게 시킬 때' : '판단 기준'}</span>${esc(t.ask || t.judge)}</p>${t.ask ? `<button class="copy" data-copy="${esc(t.ask)}">복사</button>` : ''}</div>
+    <details><summary>검증 테스트와 데모 파일</summary><p>데모: <code>demos/${esc(t.demo)}.js</code></p>${t.tests.length ? `<ul>${t.tests.map((n) => `<li><code>${esc(n)}</code></li>`).join('')}</ul>` : '<p>이 데모는 연출 비교라 따로 단위 테스트가 없습니다. 장면 프레임을 눈으로 확인했습니다.</p>'}</details>
+  </div>
+</article>`;
+const cards = document.getElementById('cards');
+cards.innerHTML = all.map(card).join('');
+
+let kind = 'all';
+const q = document.getElementById('q');
+const apply = () => {
+  const s = q.value.trim().toLowerCase();
+  let n = 0;
+  for (const el of cards.children) {
+    const show = (kind === 'all' || el.dataset.k === kind) && (!s || el.dataset.s.includes(s));
+    el.hidden = !show;
+    if (show) n++;
+  }
+  document.getElementById('count').textContent = `${n}개 표시`;
+  document.getElementById('empty').hidden = n > 0;
+};
+for (const b of document.querySelectorAll('.chip')) b.addEventListener('click', () => {
+  kind = b.dataset.k;
+  for (const o of document.querySelectorAll('.chip')) o.setAttribute('aria-pressed', String(o === b));
+  apply();
+});
+q.addEventListener('input', apply);
+apply();
+cards.addEventListener('click', async (e) => {
+  const b = e.target.closest('.copy');
+  if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = '복사됨'; }
+  catch { b.textContent = '복사 안 됨'; }
+  setTimeout(() => { b.textContent = '복사'; }, 1500);
+});
+
+const COL = { real: 'var(--real)', sim: 'var(--sim)', concept: 'var(--concept)' };
+const INK = { real: 'var(--real-ink)', sim: 'var(--sim-ink)', concept: 'var(--concept-ink)' };
+const seg = (k, n, tot, label) => `<div style="width:${(n / tot) * 100}%;background:${COL[k]};color:${INK[k]}" title="${KIND[k]} ${n}">${label ? `${KIND[k]} ${n}` : ''}</div>`;
+document.getElementById('total').innerHTML = ['real', 'sim', 'concept'].map((k) => seg(k, rt[k], roadAll.length, true)).join('');
+document.getElementById('totalTxt').textContent = `${roadAll.length}개 중 실제 2D 동작으로 만들 수 있는 것 ${rt.real}개, 2D 시뮬레이션으로 원리를 보여 줄 것 ${rt.sim}개, GIF보다 설명 그림이 맞는 것 ${rt.concept}개.`;
+document.getElementById('rows').innerHTML = DATA.roadmap.map((c) => {
+  const k = tally(c.items);
+  return `<div class="row"><div><h3>${esc(c.cat)}</h3><span class="n">${c.items.length}개 · 실제 ${k.real} · 시뮬 ${k.sim} · 개념 ${k.concept}</span>
+  <div class="sbar">${['real', 'sim', 'concept'].map((x) => seg(x, k[x], c.items.length, false)).join('')}</div></div>
+  <div class="terms">${c.items.map((t) => `<span class="t ${t.kind}">${esc(t.term)}</span>`).join('')}</div></div>`;
+}).join('');
+document.getElementById('plan').innerHTML = DATA.plan.map((p) => `<tr><td>${esc(p.kind)}</td><td class="num">${p.n}개</td><td>${esc(p.out)}</td><td>${esc(p.effort)}</td></tr>`).join('');
+document.getElementById('foot').textContent = DATA.foot;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "blob",
+  "subject": "a round jelly blob monster, full body",
+  "identity": "a squat dome-shaped jelly creature, glossy mint-green body with a darker green bottom rim, one big round white eye with a black pupil in the upper middle, a tiny angry eyebrow above it, small stubby nub feet, a single soft highlight on its top left",
+  "pose": "resting on the ground, slightly squashed",
+  "facing": "left",
+  "class": "mob",
+  "finish": "hd",
+  "key": "blue",
+  "genre": "a bright side-scrolling 2D platformer",
+  "opaque_parts": "highlight, eye"
+}

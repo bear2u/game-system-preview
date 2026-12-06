@@ -1,0 +1,22 @@
+{
+  "schema": "generate2dsprite.master_spec.v1",
+  "name": "blob",
+  "subject": "a round jelly blob monster, full body",
+  "identity": "a squat dome-shaped jelly creature, glossy mint-green body with a darker green bottom rim, one big round white eye with a black pupil in the upper middle, a tiny angry eyebrow above it, small stubby nub feet, a single soft highlight on its top left",
+  "pose": "resting on the ground, slightly squashed",
+  "recap": "round jelly blob monster, full body (a squat dome-shaped jelly creature, glossy mint-green body with a darker green bottom rim, one big round white eye with a black pupil in the upper middle, a tiny angry eyebrow above it, small stubby nub feet, a single soft highlight on its top left)",
+  "facing": "left",
+  "facing_parts": null,
+  "view": null,
+  "class": "mob",
+  "finish": "hd",
+  "key": "#0000FF",
+  "genre": "a bright side-scrolling 2D platformer",
+  "pronoun": "they",
+  "identity_ref": null,
+  "style_ref": null,
+  "allowed_text": null,
+  "extra_bans": [],
+  "opaque_parts": "highlight, eye",
+  "extra": null
+}

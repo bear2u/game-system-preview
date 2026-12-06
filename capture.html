@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>demo capture</title>
+<style>body{margin:0;background:#111;display:grid;place-items:center;min-height:100vh}canvas{image-rendering:auto;width:min(100vw,1280px)}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+import { createHarness, loadImages } from './src/engine/harness.js';
+const q = new URLSearchParams(location.search);
+const id = q.get('demo');
+const demo = (await import(`./demos/${id}.js`)).default;
+const assets = await loadImages({ hero: 'assets/hero.png', blob: 'assets/blob.png' });
+await document.fonts.ready;
+const canvas = document.getElementById('c');
+const h = createHarness(canvas, demo, assets);
+window.__capture = () => Array.from(h.captureFrames());
+if (!q.has('capture')) {
+  // 미리보기: 실시간 루프
+  let acc = 0, lastT = performance.now();
+  const loop = (t) => { acc += (t - lastT) / (1000 / 60); lastT = t; while (acc >= 1) { if (h.frame < demo.frames) h.stepOnce(); acc--; } h.render(); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+window.__ready = true;
+</script></body></html>

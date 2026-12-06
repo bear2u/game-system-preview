@@ -1,0 +1,12 @@
+{
+  "name": "game-system-preview",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "capture": "node tools/capture.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "0.5.0"
+  },
+  "created": "2026-12-06T03:31:05.075Z",
+  "name": "blob",
+  "subject": "a round jelly blob monster, full body",
+  "identity_recap": "round jelly blob monster, full body (a squat dome-shaped jelly creature, glossy mint-green body with a darker green bottom rim, one big round white eye with a black pupil in the upper middle, a tiny angry eyebrow above it, small stubby nub feet, a single soft highlight on its top left)",
+  "facing": "left",
+  "view": "side view (profile to three-quarter)",
+  "finish": "hd",
+  "class": "mob",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 471,
+    "top_margin_px": 406,
+    "lead_px": 100,
+    "preset": "mob",
+    "subject_bbox": [
+      279,
+      406,
+      945,
+      877
+    ],
+    "anchor": [
+      591.5,
+      877.0
+    ],
+    "opaque_area_px": 241053,
+    "width_limited": false
+  },
+  "key": "#0000FF",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "2736a230cf3437a42b248f4f7aba5cd1d4e30f5033ee4ab9a9c4e612b59fc95e",
+      "bytes": 265592,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "d810460a2eae039708163426e6729f55725bd8a5321f531af521db759fdbc7e0",
+      "bytes": 307639,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.png",
+      "sha256": "f9cb914fa9a137a8c7af729d7bf0e749309d89ac2e4d4d9dc084c3dbde710e07",
+      "bytes": 1220329,
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "da95c365385bd59a56780102924a031702cf949f38a1b12b29f9c390e06fe1e6",
+      "bytes": 1074
+    },
+    "prompt": {
+      "path": "prompt.txt",
+      "sha256": "22a9aa855b3152be10eabefa847db245d9e4f8cb1b83c5d49e3e4bc10163bfd6",
+      "bytes": 1774
+    }
+  },
+  "references": [],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_subject_bbox": [
+      287,
+      367,
+      1148,
+      976
+    ],
+    "crop_box": [
+      281,
+      361,
+      1154,
+      982
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.7733990147783252,
+    "offset": [
+      57.08620689655163,
+      122.16256157635468
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "lanczos",
+    "premultiplied": true,
+    "alpha_floor_px": 1546,
+    "subject_parts": 1,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      0,
+      0,
+      255
+    ]
+  },
+  "route": "local:codex-cli",
+  "provenance": {
+    "command": "generate",
+    "run": "../blob-gen",
+    "take": 1,
+    "source_name": "generated.png",
+    "source_sha256": "f9cb914fa9a137a8c7af729d7bf0e749309d89ac2e4d4d9dc084c3dbde710e07",
+    "media": {
+      "status": "ok",
+      "route": "local:codex-cli",
+      "sha256": "f9cb914fa9a137a8c7af729d7bf0e749309d89ac2e4d4d9dc084c3dbde710e07",
+      "estimateUsd": 0.0,
+      "kind": "image",
+      "label": "Codex (local CLI)",
+      "model": "codex-image_gen",
+      "verifiedBefore": true
+    },
+    "media_cli_source": "sibling",
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        0.0,
+        3.0,
+        252.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.7429794037071801,
+      "distance_from_declared": 4.24
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.006463883976997489,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 403782
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}
