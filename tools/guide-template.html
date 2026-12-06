@@ -107,6 +107,14 @@ nav.toc a{color:var(--ink);font-weight:600}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none}
 @media(min-width:601px){.chips{flex:0 1 auto;flex-wrap:wrap;overflow:visible}} /* ds-allow-hardcode: 중단점 */
+.bartoggle{margin-left:auto;font:600 var(--fs-b) var(--font-t);min-height:var(--tap);display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-1) var(--sp-3);border-radius:var(--r-m);border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.bartoggle::after{content:"▴";color:var(--mute)}
+.bartoggle[aria-expanded=false]::after{content:"▾"}
+.bartoggle.on{border-color:var(--on)}
+.barmore{flex:1 1 100%;min-width:0;display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+.barmore .chips{flex:1 1 100%}
+.barmore[hidden]{display:none}
+@media(min-width:601px){.bartoggle{display:none}.barmore,.barmore[hidden]{display:contents}.barmore .chips{flex:0 1 auto}} /* ds-allow-hardcode: 중단점 */
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip:focus-visible,.copy:focus-visible,input:focus-visible,summary:focus-visible{outline:var(--rule) solid var(--real);outline-offset:2px} /* ds-allow-hardcode: 포커스 링 간격 */
 #q{font:var(--fs-b) var(--font-t);min-height:var(--tap);padding:var(--sp-1) var(--sp-3);border-radius:var(--r-m);border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 12em;max-width:20em}
@@ -227,6 +235,8 @@ a.no:hover,a.no:focus-visible{color:var(--ink);text-decoration:underline}
 <div class="bar">
   <div class="wrap" role="group" aria-label="용어 고르기">
     <details class="catmenu" id="catmenu"><summary id="catSum" aria-label="카테고리 고르기"></summary><ul id="catList"></ul></details>
+    <button class="bartoggle" id="barToggle" type="button" aria-expanded="true" aria-controls="barMore">필터·검색</button>
+    <div class="barmore" id="barMore">
     <div class="chips">
       <button class="chip" data-k="all" aria-pressed="true">전체</button>
       <button class="chip" data-k="real" aria-pressed="false">실제 동작</button>
@@ -235,6 +245,7 @@ a.no:hover,a.no:focus-visible{color:var(--ink);text-decoration:underline}
     </div>
     <input id="q" type="search" placeholder="모든 카테고리에서 검색" aria-label="용어 검색">
     <span class="count" id="count"></span>
+    </div>
   </div>
 </div>
 
@@ -328,6 +339,18 @@ catList.innerHTML = DATA.cats.map((c) => {
 }).join('');
 const cards = document.getElementById('cards');
 const q = document.getElementById('q');
+const barToggle = document.getElementById('barToggle');
+const barMore = document.getElementById('barMore');
+const wide = matchMedia('(min-width:601px)');
+const setBar = (open) => {
+  barMore.hidden = !open;
+  barToggle.setAttribute('aria-expanded', String(open));
+};
+const markBar = () => {
+  const active = kind !== 'all' || q.value.trim() !== '';
+  barToggle.classList.toggle('on', active);
+  barToggle.textContent = active ? '필터·검색 (적용 중)' : '필터·검색';
+};
 let kind = 'all';
 let cur = DATA.cats[0].slug;
 
@@ -346,6 +369,7 @@ const render = () => {
     : `<li><span title="아직 만들지 않은 용어"><b>${t.no}</b>${esc(t.term)}</span></li>`).join('');
   document.getElementById('catN').textContent = s ? '모든 카테고리' : `${cn}/${c.items.length}개 완료`;
   document.getElementById('count').textContent = `${shown.length}개 표시`;
+  markBar();
   document.getElementById('empty').hidden = shown.length > 0;
   const pend = s ? [] : c.items.filter((t) => t.status !== 'done');
   document.getElementById('pending').hidden = pend.length === 0;
@@ -382,6 +406,16 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu
 addEventListener('hashchange', route);
 for (const b of document.querySelectorAll('.chip')) b.addEventListener('click', () => { setKind(b.dataset.k); render(); });
 q.addEventListener('input', render);
+barToggle.addEventListener('click', () => {
+  const open = barMore.hidden;
+  setBar(open);
+  try { localStorage.setItem('barOpen', open ? '1' : '0'); } catch {}
+});
+{
+  let saved = null;
+  try { saved = localStorage.getItem('barOpen'); } catch {}
+  setBar(wide.matches || saved === '1');
+}
 cards.addEventListener('click', async (e) => {
   const b = e.target.closest('.copy');
   if (!b) return;
