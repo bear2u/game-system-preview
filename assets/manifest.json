@@ -1,0 +1,9 @@
+{
+  "hero": "assets/hero.png",
+  "blob": "assets/blob.png",
+  "gem": "assets/gem.png",
+  "crate": "assets/crate.png",
+  "tree": "assets/tree.png",
+  "npc": "assets/npc.png",
+  "tower": "assets/tower.png"
+}

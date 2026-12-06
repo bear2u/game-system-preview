@@ -7,7 +7,7 @@ import { createHarness, loadImages } from './src/engine/harness.js';
 const q = new URLSearchParams(location.search);
 const id = q.get('demo');
 const demo = (await import(`./demos/${id}.js`)).default;
-const assets = await loadImages({ hero: 'assets/hero.png', blob: 'assets/blob.png' });
+const assets = await loadImages(await (await fetch('assets/manifest.json')).json());
 await document.fonts.ready;
 const canvas = document.getElementById('c');
 const h = createHarness(canvas, demo, assets);
