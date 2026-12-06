@@ -1,0 +1,32 @@
+// 3단계 작업 단위: 자연 (9개). 위에서 본 지도나 옆모습 2D 장면으로 옮긴 데모.
+const cat = '자연';
+
+export default [
+  { cat, term: '나뭇잎 반투명', kind: 'sim', demo: 'nature-leaf-translucency',
+    watch: '잎 87장마다 법선·햇빛 방향으로 밝기를 계산하는 2D 시뮬레이션이다. 해가 카메라 뒤(15°)에 있을 때는 두 화면이 똑같이 잎 평균 밝기 34%다. 해가 나무 뒤(175°, 역광)로 돌면 OFF는 잎이 빛을 막아 10%의 검은 실루엣이 되고, ON(반투명 0.8)은 뒤에서 온 빛이 잎을 통과해 37%로 연둣빛이 비치며, 빛이 지나는 잎 덩어리가 얇은 가장자리일수록(e^(-0.03×두께)) 더 환하다.',
+    tests: ['shouldGoDarkWhenBacklitWithoutTranslucency', 'shouldGlowWhenBacklitAndPassLessLightThroughThickerFoliage'] },
+  { cat, term: '바람 애니메이션(줄기, 가지, 잎)', kind: 'real', demo: 'nature-wind',
+    watch: '같은 나무(줄기 1, 가지 5, 잎 30장)에 같은 시간의 바람을 준다. OFF는 나무 전체가 밑동을 축으로 한 각도로 흔들려 부모 대비 흔들림이 줄기 ±6° · 가지 ±0° · 잎 ±0°다. ON은 줄기(0.35Hz) ±2°, 가지(0.9Hz) ±7°, 잎(2.6Hz) ±29°로 단계마다 크기·빠르기·위상이 달라, 주황 잎 끝이 지나간 자국(최근 0.7초)이 OFF는 잎에 가려질 만큼 짧고, ON은 잎 끝이 빠르게 오간 자국으로 보인다.',
+    tests: ['shouldKeepShapeRigidWhenWholeTreeSwaysAsOne', 'shouldSwayLeafMoreThanBranchMoreThanStemInLayeredWind'] },
+  { cat, term: '풀 잎', kind: 'real', demo: 'nature-grass',
+    watch: '풀 가닥 203개(앞·뒤 두 줄)를 단색 선으로 그리고 주인공이 → 로 걸어간다. OFF는 가닥이 주인공에 반응하지 않아 몸이 풀을 뚫고 지나가고 눌린 가닥이 계속 0개다. ON은 반경 13px 안의 가닥이 바깥쪽으로 눕고(걷는 동안 39개) 지나간 뒤에는 천천히 다시 서서(53개) 발자국 자리가 남았다가, 멈춘 뒤에는 서 있는 주인공 발밑 17개만 누운 채로 남는다.',
+    tests: ['shouldBendBladeAwayFromHeroWithinRadius', 'shouldRecoverBladeSlowlyAfterHeroLeaves'] },
+  { cat, term: '절차적 산포', kind: 'real', demo: 'nature-scatter',
+    watch: '같은 풀밭(300×118)에 덤불 99개를 자동으로 흩뿌린다. OFF(균일 무작위)는 좌표를 그냥 뽑아 덤불이 뭉치고 겹쳐, 16px 안에 붙은 쌍이 108개(빨간 테두리)이고 최소 거리가 1.9px까지 줄어든다. ON(포아송 디스크)은 기존 점 둘레 16~32px 고리에서만 후보를 받아 붙은 쌍 0개, 최소 거리 16.0px로 고르게 퍼진다.',
+    tests: ['shouldKeepEveryPairAtLeastMinDistanceWithPoissonDisk', 'shouldClumpAndOverlapWithUniformRandomOfSameCount'] },
+  { cat, term: '생물군계/생태 단위 규칙', kind: 'real', demo: 'nature-biome',
+    watch: '같은 높이·습도 노이즈 지도(80×34칸)를 탐침이 물 → 모래톱 → 사막 → 초원 → 숲 → 설원 순서로 지나간다. OFF는 규칙이 없어 땅이 모두 같은 풀색이고 나무·풀·선인장·침엽수가 아무 데나 50%로 섞인다. ON은 높이·습도 규칙 하나가 지면색·식물·밀도를 한 묶음으로 정해, 예를 들어 높이 0.55·습도 0.1은 모래색 땅에 선인장 20%, 습도 0.9는 짙은 초록 땅에 나무 90%가 되고 경계에서 셋이 함께 바뀐다.',
+    tests: ['shouldPickBiomeBundleFromHeightAndMoisture', 'shouldMakeSmoothDeterministicNoiseBetweenZeroAndOne'] },
+  { cat, term: '나무 성장 모델(공간 식민화, L-시스템)', kind: 'real', demo: 'nature-tree-growth',
+    watch: '두 성장 모델을 같은 밑동에서 실제로 돌리는 비교다(OFF/ON이 아니라 A/B). A(L-시스템)는 50프레임마다 X → F[+X][-X]FX, F → FF 규칙으로 문자열 전체를 다시 써서 1세대 11자(F 2개)에서 5세대 1391자(F 422개)로 자라고, 거북이가 그 문자열을 따라 가지를 그린다. B(공간 식민화)는 잎 덩어리 자리에 점 220개를 뿌리고 4프레임마다 가까운 마디를 점 쪽으로 3px씩 뻗어, 닿은 점을 지우며 52단계 만에 마디 341개, 남은 점 0개가 된다.',
+    tests: ['shouldRewriteEverySymbolInParallelEachGeneration', 'shouldDrawOneSegmentPerFAndReturnToSavedPointAfterBracket', 'shouldGrowTowardAttractorsAndRemoveReachedOnes', 'shouldGrowTrunkUpwardUntilAttractorsAreInRange'] },
+  { cat, term: '낙엽', kind: 'real', demo: 'nature-falling-leaves',
+    watch: '가지에서 8프레임마다 같은 자리, 같은 순서로 잎 19장이 떨어진다. OFF는 잎이 기울지 않고 곧게(좌우 폭 0px, 약 125프레임) 떨어지다 땅에 닿으면 사라져 끝에 바닥에 남은 잎이 0장이다. ON은 진자처럼 좌우로 오가며(평균 폭 45px) 방향이 바뀔 때 기울고 더 천천히(약 164프레임) 내려앉고, 땅에 닿은 자리에 그대로 남아 끝에 18장이 쌓여 있다.',
+    tests: ['shouldSwaySideToSideAndFallSlowerInFlutterMode', 'shouldStayWhereItLandedAfterTouchingGround'] },
+  { cat, term: '지형 블렌딩(오브젝트를 지면에 융합)', kind: 'sim', demo: 'nature-terrain-blend',
+    watch: '울퉁불퉁한 언덕 위로 바위를 끌어 옮기는 2D 시뮬레이션이다(화면 160×90칸). 두 화면 모두 바위는 발밑 지면의 가장 높은 곳에 얹히는데, OFF는 바위 밑 비탈 쪽에 약 60~280칸의 빈 틈으로 하늘이 보이고 바위와 땅의 경계가 칼로 자른 듯 끊긴다. ON은 틈을 흙 비탈로 메우고, 지면에서 7칸 높이까지의 바위 픽셀(카드에 표시, 190개 안팎)을 높이에 따라 smoothstep으로 흙·풀색과 섞어 바위가 땅에 박힌 것처럼 보인다.',
+    tests: ['shouldBlendFullyToTerrainAtGroundAndFadeOutAboveBlendHeight', 'shouldCountGapBetweenFlatRockBottomAndSlopedGround'] },
+  { cat, term: '침식/수문학', kind: 'real', demo: 'nature-erosion',
+    watch: '같은 산 높이맵(64×30칸, 가운데 능선 + 노이즈)이다. OFF는 그대로 멈춰 있다. ON은 매 프레임 물방울 10개를 실제로 굴려, 경사를 따라 내려가며 속도·물·운반 한계보다 적게 들면 깎고 넘치면 쌓는다. 물방울 2800개 뒤 가장 깊게 팬 곳은 -20(높이 100 기준), 가장 많이 쌓인 곳은 +12이고, 물방울이 자주 지나간 칸이 파란 물길로 이어지며 둘레가 짙은 갈색 골짜기로, 물이 느려지는 곳은 모래색 퇴적으로 바뀐다. 파란 물길은 물 시뮬레이션이 아니라 최근 물방울이 지나간 빈도를 칠한 것이고, 깎임과 쌓임은 실제 높이 변화다.',
+    tests: ['shouldRollDropletDownhillAndCarveAlongItsPath', 'shouldConserveSoilAsErodedMinusDepositedEqualsCarriedAway', 'shouldDepositSedimentWhenDropletRunsIntoBasin'] },
+];
