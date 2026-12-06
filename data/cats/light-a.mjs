@@ -1,0 +1,32 @@
+// 3단계 작업 단위: 빛 (light-a, 9개). 3D 렌더링 원리를 2D 격자/평면으로 옮긴 데모.
+const cat = '빛';
+
+export default [
+  { cat, term: 'PBR(물리 기반 렌더링)', kind: 'concept', demo: 'light-pbr',
+    watch: '같은 공 세 개(구리, 거친 돌, 빨간 플라스틱)를 픽셀마다 계산해 그리고, 조명이 다섯 자리를 옮겨 다니다 흰 햇빛에서 주황 전등으로 바뀐다. OFF(퐁, 하이라이트 지수 30/4/60을 손으로 정함)는 구리도 플라스틱처럼 흰 하이라이트가 생기고 거친 돌이 넓게 번쩍인다. ON(PBR, 금속도·거칠기 두 값)은 구리 하이라이트가 구리색이고 확산색이 없으며, 거친 돌은 하이라이트가 넓고 어둡게 퍼진다. 플라스틱은 두 방식이 비슷하다.',
+    tests: ['shouldTintHighlightWithBaseColorWhenMetallicButKeepItWhiteForPlastic', 'shouldSpreadAndDimHighlightWhenRougher'] },
+  { cat, term: '선형 색 공간', kind: 'real', demo: 'light-linear',
+    watch: '빨강→초록, 파랑→노랑 두 그라데이션을 실제 픽셀로 계산하고, 탐침이 지나간 자리의 값을 적는다. 50% 지점에서 OFF(sRGB 숫자 그대로 섞기)는 R128 G128 B0으로 거뭇하게 꺼지고 파랑→노랑은 128 회색이다. ON(선형으로 바꿔 섞고 화면에서만 sRGB)은 R188 G188 B0, 188 회색으로 중간도 밝게 이어진다.',
+    tests: ['shouldKeepMidpointBrightWhenMixingInLinearSpace'] },
+  { cat, term: 'HDR 렌더링', kind: 'sim', demo: 'light-hdr',
+    watch: '창밖 하늘(밝기 1.5~3, 구름 5, 해 50)과 어두운 실내(0.03~0.5)를 한 화면에 담는 2D 시뮬레이션이다. 노출 ×1에서 OFF(8비트에 담음)는 하늘이 1.0에서 잘려 하얀 판 하나(밝기 단계 1개)가 되고, ON(실수로 담고 톤 매핑)은 실내 화면값이 같은 53인데도 하늘 구름과 해가 보인다(22단계). 노출을 ×1/8로 낮추면 OFF 하늘은 평평한 회색(여전히 1단계)이고 ON은 구름과 해가 또렷해진다(26단계).',
+    tests: ['shouldKeepBrightSkyDetailWhenStoringHdrAndToneMapping'] },
+  { cat, term: '전역 조명(GI)', kind: 'sim', demo: 'light-gi',
+    watch: '왼쪽 창으로 햇빛이 들어와 빨간 깔개에 닿는 방 단면을 80×45 격자로 실제 계산한 시뮬레이션이다(햇빛=100). OFF(직접광만)는 빛줄기 밖이 모두 0이라 까맣다. ON은 칸마다 광선 256개로 바닥·벽에 한 번 튕긴 빛을 모아 창 아래 그늘이 0.7, 천장 밑이 1.6~1.8, 칸막이 뒤가 0.4로 은은하게 밝아진다. 탐침의 굵은 선은 해 쪽 광선(막히면 빨강, 닿으면 노랑)이고, ON의 주황 선은 햇빛 받은 표면에 닿은 모으기 광선이다.',
+    tests: ['shouldLightOnlyCellsThatSeeTheSunWithDirectLight', 'shouldBrightenShadowedCellWhenAddingOneBounce'] },
+  { cat, term: '다중 바운스 GI', kind: 'sim', demo: 'light-multibounce',
+    watch: '같은 방에서 OFF는 한 번만 튕기고, ON은 튕김 횟수가 1→2→3→4번으로 늘어난다(2D 격자 시뮬레이션). 해가 직접 닿지 않는 칸막이 뒤 방의 평균 밝기가 0.22 → 0.40 → 0.60 → 0.75로 오르고(햇빛=100), 방 전체에 깔개의 붉은 기가 더 묻어난다. 한 번으로는 닿지 않던 곳까지 2~3번째 튕김에서 빛이 닿아 +0.19, +0.20, +0.15씩 오르며, 계산은 튕김 수만큼(×4) 든다.',
+    tests: ['shouldAddLessLightWithEachExtraBounce', 'shouldTintShadowedCeilingWithRugColorAfterBounces'] },
+  { cat, term: '경로 추적', kind: 'sim', demo: 'light-pathtrace',
+    watch: '같은 방을 칸마다 무작위 경로(최대 3번 튕김)로 그리는 2D 시뮬레이션이다. OFF는 샘플 2개에서 멈춰 점이 흩뿌려진 노이즈 그대로다(노이즈 5.5). ON은 샘플을 2 → 8 → 32 → 128개로 늘리며 화면이 매끈해지고, 칸별 표준 오차로 잰 노이즈가 5.5 → 2.8 → 1.4 → 0.7로 샘플 4배마다 절반이 된다(오른쪽 아래 막대).',
+    tests: ['shouldReduceNoiseWhenPathTracingWithMoreSamples', 'shouldApproachGatheredLightWhenPathTracingWithManySamples'] },
+  { cat, term: '레이 트레이싱(하드웨어 레이 쿼리)', kind: 'concept', demo: 'light-raytrace',
+    watch: '왼쪽 위 카메라가 반짝이는 바닥을 내려다보고, 등불은 카메라 화면(노란 부채꼴) 밖에 매달려 옮겨 다닌다. OFF(레이 쿼리 미지원 → 화면 공간 반사로 대체)는 반사 광선 80개 중 51개가 화면을 벗어나 포기해(빨간 점) 바닥에 등불이 비치지 않는다. ON(레이 쿼리 지원)은 광선이 장면의 물체를 직접 검사해 5~6개가 등불을 찾아 바닥에 주황 반사가 생긴다.',
+    tests: ['shouldMissOffscreenObjectWithScreenSpaceButHitWithRayQuery'] },
+  { cat, term: 'BVH/BLAS/TLAS', kind: 'sim', demo: 'light-bvh',
+    watch: '나무와 상자 24개와 움직이는 수레(부품 상자 62개)에 광선 하나를 여덟 방향으로 쏘는 2D 시뮬레이션이다. OFF는 광선마다 부품 상자 62개를 전부 검사한다(노란 테두리). ON은 물건 상자 계층(TLAS, 파랑)에서 물건 안 부품 계층(BLAS, 주황)으로 내려가 14~23개만 검사하고 맞은 곳은 같다. 수레가 7번 움직이는 동안 BLAS를 다시 만든 횟수는 0이고 TLAS만 7번 갱신한다(아래 숫자는 실제 센 값).',
+    tests: ['shouldFindSameNearestHitWithBvhAsBruteForce', 'shouldTestFewerBoxesWithBvhThanBruteForce', 'shouldHitMovedObjectByRebuildingOnlyTlas'] },
+  { cat, term: '래디언스 캐시/이러디언스 캐시', kind: 'concept', demo: 'light-radiance-cache',
+    watch: '간접광을 구할 점이 방을 가로질러 갔다가 같은 길로 돌아온다. OFF는 점마다 광선 16개를 새로 쏴 누적 광선이 약 4,160개가 된다. ON(이러디언스 캐시)은 반경 5칸 안에 기록(노란 점)이 없을 때만 광선 16개로 계산해 저장하고, 있으면 초록 원 안의 기록을 거리 가중 평균해 재사용한다. 기록 10개, 누적 광선 160개에서 멈추고 돌아오는 길에는 새 광선이 0개다.',
+    tests: ['shouldReuseNearbyCacheRecordInsteadOfTracingRays', 'shouldBlendNearbyRecordsByDistanceWhenReusingCache'] },
+];
