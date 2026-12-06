@@ -1,0 +1,32 @@
+// 3단계 작업 단위: 오디오 (9개). 소리는 GIF에 담기지 않으므로 귀·파형·스펙트럼·음량 막대로 보이게 한 데모.
+const cat = '오디오';
+
+export default [
+  { cat, term: '공간 오디오/HRTF', kind: 'concept', demo: 'audio-hrtf',
+    watch: '위에서 본 주인공 머리 둘레를 발소리 음원이 돈다(앞 30°에서 멈춤 → 뒤 150°에서 멈춤 → 한 바퀴). 왼쪽 단순 패닝은 30°와 150°가 똑같이 왼 −8dB·오 −1dB, 시간차 0ms라 빨간 점선 "?" 자리(앞뒤 거울 위치)와 구분이 안 된다. 오른쪽 HRTF는 머리 반지름 8.75cm로 계산한 도달 시간차가 30°에서 0.26ms, 90°에서 0.66ms로 벌어지고, 뒤쪽 150°에서는 귓바퀴 단서로 고음이 2k −3dB · 4k −6dB · 8k~16k −9dB로 깎여 "뒤에서 들림"이 된다.',
+    tests: ['shouldDelayFarEarByAboutPointSixFiveMsWhenSourceAtSide', 'shouldMatchFrontAndBackWithPanButCutHighBandBehindWithHrtf'] },
+  { cat, term: '오클루전/옵스트럭션', kind: 'concept', demo: 'audio-occlusion',
+    watch: '위에서 본 방 안 라디오와 밖의 주인공 사이에 직선 광선을 쏜다. 문 앞(광선이 문틈을 지남)에서는 두 화면 모두 0dB로 고음까지 그대로다. 벽 옆으로 옮기면 광선이 벽에 막혀(빨간 X) 처리 없음은 여전히 0dB지만, 오른쪽은 노란 문틈 경로로 새어 들어오는 옵스트럭션이 되어 −6dB에 2kHz 위가 깎인다. 문이 닫히면 오클루전으로 −16dB에 500Hz 위까지 깎여 끊기지는 않고 먹먹하게만 남는다.',
+    tests: ['shouldPassFullSpectrumWhenLineOfSightIsClear', 'shouldMuffleSlightlyWhenDirectPathBlockedButDoorwayOpen', 'shouldMuffleHeavilyButStillLeakWhenDoorClosed'] },
+  { cat, term: '리버브 존/컨볼루션 리버브', kind: 'concept', demo: 'audio-reverb',
+    watch: '주인공이 작은 방 → 큰 홀 → 동굴을 지나며 구역마다 손뼉을 한 번 친다. 왼쪽은 어디서나 잔향 0.5초로 같은 임펄스 응답이다. 오른쪽 리버브 존은 방 치수와 흡음률로 사빈 식을 계산해 작은 방(4×3×3m) 0.3초, 큰 홀(30×20×12m) 2.4초, 동굴(40×15×10m, 바위) 4.2초가 되고, 아래 임펄스 응답(컨볼루션 리버브가 소리에 입히는 울림)의 꼬리가 그만큼 길어져 −60dB 지점이 오른쪽으로 밀린다.',
+    tests: ['shouldLengthenReverbTimeWhenRoomIsLargerOrHarder', 'shouldDecayImpulseResponseBySixtyDbAtReverbTime'] },
+  { cat, term: '도플러 효과', kind: 'sim', demo: 'audio-doppler',
+    watch: "440Hz 사이렌을 단 구급차가 주인공 앞 25m 길을 85m/s(시속 306km, 차이가 잘 보이게 빠르게 잡음)로 지나가는 시뮬레이션이다. OFF는 음높이가 440Hz로 고정되어 아래 파형 간격이 처음부터 끝까지 같다. ON은 속도 중 주인공 쪽 성분만 넣어 f' = f·c/(c − v)를 계산하므로 다가올 때 최고 583Hz로 파형이 촘촘하고, 바로 옆을 지날 때 440Hz를 지나, 멀어질 때 353Hz로 간격이 넓어진다.",
+    tests: ['shouldRaisePitchWhenSourceApproachesListener', 'shouldKeepPitchAtClosestPointAndLowerItWhenReceding', 'shouldPackMoreCyclesWhereFrequencyIsHigherWhenAccumulatingPhase'] },
+  { cat, term: '앰비언스 배경', kind: 'concept', demo: 'audio-ambience',
+    watch: '주인공이 숲길을 천천히 걷는다. 왼쪽은 발소리만 있어 발소리 사이마다 합친 음량이 0으로 떨어지고(빨간 줄) 완전 무음이 전체의 67%다. 오른쪽 앰비언스는 바람·시냇물 바닥 소리가 계속 깔리고 새소리 5번이 22~64프레임 사이 무작위 간격으로 울려, 합친 음량이 가장 낮을 때도 0.20이라 완전 무음 0%다.',
+    tests: ['shouldSpaceOneShotCallsIrregularlyWithinMinMaxInterval', 'shouldNeverFallSilentWithAmbienceBedButGoSilentBetweenStepsWithout'] },
+  { cat, term: '무작위 변형(피치, 볼륨)', kind: 'concept', demo: 'audio-variation',
+    watch: '주인공이 걸으며 같은 발소리 샘플을 10번 재생하고, 아래에 재생마다 파형·피치·음량 막대를 남긴다. 왼쪽은 10번 모두 피치 0반음·음량 0dB로 막대 높이가 똑같다. 오른쪽은 재생마다 피치 ±2반음, 음량 ±3dB 안에서 고르게 뽑아 피치가 −1.7~+1.4반음(폭 3.1반음), 음량이 −2.0~+2.1dB(폭 4.1dB)로 흩어진다.',
+    tests: ['shouldPlayIdenticalStepsWhenVariationRangeIsZero', 'shouldScatterPitchAndVolumeWithinRangeWhenVariationOn'] },
+  { cat, term: '오디오 LOD', kind: 'concept', demo: 'audio-lod',
+    watch: '위에서 본 숲에 음원 40개가 흩어져 있고 주인공이 → 로 지나간다. 왼쪽은 거리와 상관없이 40개를 모두 온전히(공간화+리버브, 비용 3) 재생해 보이스 40개·믹싱 비용 120이 그대로다. 오른쪽 오디오 LOD는 30m 안은 온전(초록), 60m 안은 단순 모노(파랑), 110m 안은 40m 칸마다 하나로 묶고(검은 고리와 개수), 그 밖은 끈다. 가운데(x=168)에서 온전 8 · 단순 10 · 묶음 15개→8보이스 · 끔 7로 보이스 26개, 비용 42다.',
+    tests: ['shouldCullSourcesBeyondFarDistance', 'shouldMergeMidRangeSourcesIntoOneVoicePerCellAndCutCost'] },
+  { cat, term: '적응형/동적 음악', kind: 'concept', demo: 'audio-adaptive-music',
+    watch: '탐색 → 적 발견 → 전투 → 정리 동안 전투 강도가 0.1 → 0.9 → 0.1로 바뀐다. 왼쪽 고정 곡은 전투 중에도 패드 한 층만 계속 운다. 오른쪽 적응형은 강도 0.3·0.5·0.75를 넘을 때 퍼커션·베이스·브라스 층이 켜져 전투에서 4층이 되고, 강도가 마디 중간에 바뀌어도 다음 마디 경계(세로선, 30프레임마다)에서만 바꾸고 12프레임에 걸쳐 페이드해 잘리지 않는다.',
+    tests: ['shouldEnableMoreStemsAsCombatIntensityRises', 'shouldSwitchStemsOnlyAtBarBoundaryThenFadeIn'] },
+  { cat, term: '사운드 우선순위/보이스 제한', kind: 'sim', demo: 'audio-voice-limit',
+    watch: '전투 중 총소리·폭발·발소리·파편 요청이 동시에 최대 76개까지 몰리는 시뮬레이션이고, 믹서 칸은 32개다(아래 32칸, 색 = 소리 종류). OFF(선착순)는 칸이 차면 새 소리를 버려서 100프레임의 경고음과 124프레임의 대사도 버려지고(빨간 X 스피커) 버림 250번이 된다. ON(우선순위)은 우선순위 → 음량 순으로 가장 약한 소리와 비교해 경고음은 파편 칸을, 대사는 발소리 칸을 뺏어 둘 다 끝까지 울리고, 칸이 굵은 테두리로 남는다.',
+    tests: ['shouldRejectNewSoundWhenAllVoicesBusyInFirstComeMode', 'shouldStealLowestPriorityQuietestVoiceWhenFullInPriorityMode', 'shouldReturnVoiceToPoolWhenSoundEnds', 'shouldKeepAlarmAndDialogueToEndWhenBattleOverflows32VoicesWithPriority'] },
+];
