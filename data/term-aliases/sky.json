@@ -1,0 +1,15 @@
+[
+  { "term": "물리 기반 하늘/대기 산란", "en": ["physically based sky", "atmospheric scattering", "Rayleigh/Mie scattering"], "alt": ["스카이 아트모스피어", "대기 산란", "레일리 산란"], "symptoms": ["해가 지는데 하늘 색이 계속 파래요", "시간대를 바꿀 때마다 스카이박스를 갈아 끼워야 해요", "노을이 붉게 물들지 않아요"] },
+  { "term": "대기 원근", "en": ["aerial perspective", "atmospheric perspective", "distance haze"], "alt": ["공기 원근법", "원경 헤이즈", "거리 안개"], "symptoms": ["먼 산이 앞 건물이랑 똑같이 선명해서 거리감이 없어요", "멀리 있는 풍경이 푸르스름하게 흐려지지 않아요"] },
+  { "term": "볼류메트릭 포그/프록셀", "en": ["volumetric fog", "froxel", "volumetric lighting"], "alt": ["볼륨 포그", "볼륨메트릭 포그", "프록셀 그리드"], "symptoms": ["안개가 화면에 덧칠한 필터처럼 납작해 보여요", "손전등을 켜도 안개 속에 빛 기둥이 안 생겨요", "가로등 빛이 안개 속에서 퍼지지 않아요"] },
+  { "term": "갓 레이/빛줄기", "en": ["god rays", "crepuscular rays", "light shafts"], "alt": ["갓레이", "라이트 샤프트", "빛내림"], "symptoms": ["숲 나뭇잎 사이로 햇빛 줄기가 안 내려와요", "창문으로 들어오는 빛살이 안 보여요"] },
+  { "term": "볼류메트릭 구름", "en": ["volumetric clouds", "raymarched clouds"], "alt": ["볼륨 구름", "입체 구름", "볼류메트릭 클라우드"], "symptoms": ["비행기로 구름 속을 지나가는데 구름이 납작한 그림이에요", "해가 구름 뒤에 있어도 구름 가장자리가 안 빛나요"] },
+  { "term": "참여 매질", "en": ["participating media", "volumetric media"], "alt": ["참여 매체", "볼륨 매질"], "symptoms": ["연기나 흙먼지 속을 지나는 빛이 약해지지도 색이 변하지도 않아요", "안개, 연기, 물속 빛 처리를 한 가지 방식으로 묶고 싶어요"] },
+  { "term": "높이 포그", "en": ["height fog", "exponential height fog"], "alt": ["하이트 포그", "지면 안개", "익스포넨셜 하이트 포그"], "symptoms": ["골짜기 바닥에만 안개가 깔렸으면 좋겠어요", "산 위까지 안개가 똑같이 짙어서 정상이 안 보여요"] },
+  { "term": "비/빗줄기/물보라", "en": ["rain", "rain streaks", "rain splashes"], "alt": ["비 파티클", "빗방울 튐", "레인 이펙트"], "symptoms": ["비가 오는데 바닥에 튀는 물방울이 없어요", "빗줄기가 점처럼 떨어져서 비 느낌이 안 나요"] },
+  { "term": "FFT 바다", "en": ["FFT ocean", "Tessendorf waves", "spectral ocean"], "alt": ["FFT 오션", "오션 시뮬레이션", "바다 셰이더"], "symptoms": ["넓은 바다 파도가 똑같은 무늬로 반복돼 보여요", "바다가 사인파 몇 개 겹친 것처럼 단조롭게 출렁여요"] },
+  { "term": "거품/흰 파도", "en": ["foam", "whitecaps", "sea foam"], "alt": ["물거품", "화이트캡", "포말"], "symptoms": ["파도가 부서지는데 하얀 거품이 안 생겨요", "배가 지나가도 뒤에 흰 물살이 안 남아요"] },
+  { "term": "해안선 젖음", "en": ["shoreline wetness", "wet sand", "shoreline wave mask"], "alt": ["해변 젖은 모래", "쇼어라인", "물가 젖음"], "symptoms": ["파도가 밀려왔다 빠져도 모래가 계속 말라 보여요", "물과 모래 사이 경계가 칼로 자른 듯 딱 끊겨요"] },
+  { "term": "수중 산란/흡수", "en": ["underwater scattering", "underwater absorption", "water fog"], "alt": ["물속 안개", "수중 포그", "흡수 색"], "symptoms": ["물속에 들어가도 바깥이랑 똑같이 멀리까지 선명해요", "깊이 들어갈수록 어두워지고 푸르러지지 않아요"] },
+  { "term": "굴절", "en": ["refraction", "screen-space refraction", "IOR"], "alt": ["리프랙션", "굴절률", "디스토션"], "symptoms": ["물속에 잠긴 막대가 꺾여 보이지 않아요", "유리잔 뒤 배경이 그냥 투명하게 그대로 보여요"] }
+]

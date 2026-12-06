@@ -1,0 +1,8 @@
+[
+  { "term": "스크린 스페이스 반사(SSR)", "en": ["screen space reflections", "SSR"], "alt": ["스크린 스페이스 리플렉션", "화면 공간 반사"], "symptoms": ["화면 밖 물체가 물에 안 비쳐요", "카메라를 아래로 내리면 바닥 반사가 사라져요", "화면 가장자리로 갈수록 반사가 끊겨요"] },
+  { "term": "레이 트레이싱 반사", "en": ["ray-traced reflections", "RT reflections", "hardware ray tracing"], "alt": ["레이트레이싱 반사", "RT 반사", "광선 추적 반사"], "symptoms": ["거울에 카메라 뒤쪽 물체도 제대로 비쳤으면 좋겠어요", "자동차 곡면에 비친 주변이 정확하게 휘어 보이지 않아요"] },
+  { "term": "평면 반사", "en": ["planar reflections", "mirror reflections"], "alt": ["플래너 리플렉션", "거울 반사", "플레이너 반사"], "symptoms": ["화장실 거울에 캐릭터가 안 비쳐요", "잔잔한 호수에 산이 거울처럼 또렷하게 비쳐야 해요"] },
+  { "term": "반사 프로브/박스 투영", "en": ["reflection probe", "box projection", "parallax-corrected cubemap"], "alt": ["리플렉션 프로브", "큐브맵", "박스 프로젝션"], "symptoms": ["실내 금속에 바깥 하늘이 비쳐요", "방 안을 걸어 다니면 바닥 반사가 따라 미끄러져요", "반사가 방 벽 위치랑 안 맞고 어긋나요"] },
+  { "term": "광택 반사", "en": ["glossy reflections", "rough reflections"], "alt": ["글로시 반사", "거친 반사", "블러 반사"], "symptoms": ["무광 플라스틱인데 반사가 거울처럼 너무 또렷해요", "젖은 도로 반사가 길게 번져야 하는데 칼같이 선명해요"] },
+  { "term": "하이브리드 반사(스크린 스페이스 + 레이 트레이싱 + 프로브 폴백)", "en": ["hybrid reflections", "SSR with ray-tracing fallback", "probe fallback"], "alt": ["반사 폴백", "하이브리드 리플렉션", "루멘 반사"], "symptoms": ["SSR이 끊기는 곳에서 반사가 갑자기 엉뚱한 하늘로 바뀌어요", "레이 트레이싱 반사를 다 켜기엔 성능이 모자라요"] }
+]

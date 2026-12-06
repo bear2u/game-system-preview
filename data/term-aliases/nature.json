@@ -1,0 +1,11 @@
+[
+  { "term": "나뭇잎 반투명", "en": ["foliage translucency", "leaf transmission", "two-sided foliage"], "alt": ["잎 투과", "투 사이디드 폴리지", "폴리지 셰이딩"], "symptoms": ["해를 등지고 나무를 보면 잎이 그냥 새까매요", "역광인데 나뭇잎이 연두색으로 비치지 않아요"] },
+  { "term": "바람 애니메이션(줄기, 가지, 잎)", "en": ["wind animation", "vegetation wind", "foliage sway"], "alt": ["바람 흔들림", "윈드 존", "스피드트리 바람"], "symptoms": ["나무 전체가 통째로 고무처럼 같이 흔들려요", "바람이 부는데 잎만 가만히 있어요", "모든 나무가 똑같은 박자로 흔들려요"] },
+  { "term": "풀 잎", "en": ["grass blades", "grass rendering"], "alt": ["풀 블레이드", "잔디", "그래스"], "symptoms": ["풀밭이 텍스처만 칠한 평평한 바닥 같아요", "풀을 수만 개 깔면 프레임이 떨어져요"] },
+  { "term": "절차적 산포", "en": ["procedural scattering", "procedural placement", "scatter"], "alt": ["프로시저럴 배치", "PCG", "폴리지 스캐터"], "symptoms": ["돌이랑 풀을 하나하나 손으로 찍다가 하루가 다 가요", "넓은 맵에 나무를 자연스럽게 흩뿌리고 싶어요"] },
+  { "term": "생물군계/생태 단위 규칙", "en": ["biome rules", "biome system", "ecotope"], "alt": ["바이옴", "바이옴 규칙", "생태 구역"], "symptoms": ["사막 한가운데 침엽수가 나와요", "숲에서 설원으로 넘어갈 때 식생이 뚝 바뀌어요"] },
+  { "term": "나무 성장 모델(공간 식민화, L-시스템)", "en": ["space colonization", "L-system", "procedural tree generation"], "alt": ["L-시스템", "공간 식민화 알고리즘", "절차적 나무 생성"], "symptoms": ["나무를 절차적으로 만들었는데 가지가 너무 규칙적이에요", "수백 종류의 서로 다른 나무를 자동으로 만들고 싶어요"] },
+  { "term": "낙엽", "en": ["falling leaves", "leaf litter"], "alt": ["떨어지는 잎", "낙엽 파티클", "바닥 낙엽"], "symptoms": ["가을 숲인데 떨어지는 잎이 하나도 없어요", "나무 아래 바닥이 너무 깨끗해서 숲 같지 않아요"] },
+  { "term": "지형 블렌딩(오브젝트를 지면에 융합)", "en": ["terrain blending", "runtime virtual texture blending", "mesh-terrain blending"], "alt": ["지형 융합", "RVT 블렌딩", "터레인 블렌드"], "symptoms": ["바위가 땅 위에 그냥 꽂혀 있는 게 티가 나요", "건물 벽과 땅이 만나는 곳에 칼같이 선이 생겨요"] },
+  { "term": "침식/수문학", "en": ["erosion simulation", "hydraulic erosion", "hydrology"], "alt": ["이로전", "수력 침식", "지형 침식"], "symptoms": ["노이즈로 만든 산이 너무 동글동글하고 인공적이에요", "산에 골짜기랑 물길 흔적이 없어요"] }
+]

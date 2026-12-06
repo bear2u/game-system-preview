@@ -1,0 +1,12 @@
+[
+  { "term": "가상화된 지오메트리/메시릿", "en": ["virtualized geometry", "meshlets", "Nanite"], "alt": ["나나이트", "메시렛", "클러스터 렌더링"], "symptoms": ["수백만 폴리곤 스캔 모델을 LOD 없이 그대로 쓰고 싶어요", "LOD를 일일이 만드는 데 시간이 너무 걸려요", "LOD가 바뀌는 순간 모양이 툭 튀어요"] },
+  { "term": "메시 셰이더", "en": ["mesh shaders", "amplification shader", "task shader"], "alt": ["메쉬 셰이더", "메시 쉐이더", "태스크 셰이더"], "symptoms": ["버텍스 셰이더 단계에서 GPU 컬링을 더 세밀하게 하고 싶어요", "보이지 않는 삼각형까지 다 처리해서 지오메트리 병목이 생겨요"] },
+  { "term": "알파 투 커버리지", "en": ["alpha to coverage", "A2C"], "alt": ["알파투커버리지", "커버리지 마스크"], "symptoms": ["MSAA를 켜도 나뭇잎 가장자리가 계단처럼 깨져요", "울타리 철망 가장자리가 딱딱하게 잘려요"] },
+  { "term": "알파 테스트 vs 알파 블렌딩", "en": ["alpha test", "alpha blending", "cutout vs transparent"], "alt": ["알파 컷오프", "알파 클립", "반투명 블렌딩"], "symptoms": ["유리를 컷아웃으로 하니 구멍 뚫린 것처럼 보여요", "잎사귀를 반투명 블렌딩으로 하니 앞뒤 순서가 엉망이에요", "머티리얼을 마스크로 할지 트랜스루센트로 할지 모르겠어요"] },
+  { "term": "순서 독립 투명도", "en": ["order-independent transparency", "OIT", "weighted blended OIT"], "alt": ["순서 무관 투명도", "투명 정렬 문제", "투명 소팅"], "symptoms": ["유리창 두 장이 겹치면 카메라 각도마다 앞뒤가 뒤바뀌어 보여요", "연기 파티클이 정렬 문제로 깜빡이며 튀어요"] },
+  { "term": "머리카락과 털 가닥", "en": ["strand-based hair", "hair grooming", "fur rendering"], "alt": ["헤어 스트랜드", "그룸", "헤어 카드"], "symptoms": ["머리카락이 덩어리 판처럼 보여요", "털이 움직일 때 한 가닥씩 흔들리지 않아요", "헤어 카드 가장자리가 투명하게 뚝 끊겨 보여요"] },
+  { "term": "천 시뮬레이션", "en": ["cloth simulation", "cloth physics"], "alt": ["클로스 시뮬레이션", "천 물리", "옷 물리"], "symptoms": ["망토가 몸에 딱 붙어서 같이 굳어 움직여요", "깃발이 바람에 펄럭이지 않아요", "치마가 다리를 뚫고 나가요"] },
+  { "term": "스키닝/블렌드 셰이프", "en": ["skinning", "blend shapes", "morph targets"], "alt": ["스킨 웨이트", "모프 타깃", "셰이프 키"], "symptoms": ["팔꿈치를 굽히면 관절이 찌그러지고 꺾여요", "얼굴 표정을 바꿀 방법이 없어요", "캐릭터가 뼈를 따라 움직이지 않고 굳어 있어요"] },
+  { "term": "실루엣 디테일", "en": ["silhouette detail", "silhouette readability"], "alt": ["실루엣", "외곽선 디테일", "형태 가독성"], "symptoms": ["노멀맵으로 디테일을 줬는데 윤곽선은 각져서 로우폴리 티가 나요", "멀리서 보면 캐릭터 구분이 안 돼요"] },
+  { "term": "모따기 엣지/엣지 마모", "en": ["beveled edges", "chamfer", "edge wear"], "alt": ["베벨", "챔퍼", "엣지 하이라이트"], "symptoms": ["상자 모서리가 칼날처럼 너무 날카로워서 CG 티가 나요", "모서리에 빛이 안 맺혀서 형태가 안 읽혀요", "오래 쓴 공구인데 모서리 페인트가 안 벗겨져 있어요"] }
+]

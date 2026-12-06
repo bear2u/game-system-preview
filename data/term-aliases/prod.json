@@ -1,0 +1,11 @@
+[
+  { "term": "킬 스위치/기능 플래그", "en": ["kill switch", "feature flags", "remote config"], "alt": ["피처 플래그", "피처 토글", "원격 설정"], "symptoms": ["새 이벤트에 버그가 터졌는데 패치 심사가 오래 걸려요", "앱 업데이트 없이 기능 하나만 바로 끄고 싶어요", "일부 유저에게만 새 기능을 먼저 켜 보고 싶어요"] },
+  { "term": "블라인드 리뷰", "en": ["blind review", "blind A/B comparison"], "alt": ["블라인드 테스트", "익명 리뷰", "블라인드 비교"], "symptoms": ["누가 만든 건지 알고 보니까 평가가 공정하지 않은 것 같아요", "두 버전 중 어느 게 나은지 팀 의견이 선입견으로 갈려요"] },
+  { "term": "참조 매칭(사진 타깃)", "en": ["reference matching", "photo reference", "ground-truth comparison"], "alt": ["레퍼런스 매칭", "레퍼런스 비교", "사진 대조"], "symptoms": ["게임 화면이 뭔가 가짜 같은데 어디가 틀렸는지 모르겠어요", "실제 사진이랑 나란히 놓고 색과 밝기를 맞춰 보고 싶어요"] },
+  { "term": "룩 개발", "en": ["look development", "lookdev", "art direction"], "alt": ["룩뎁", "룩 디벨롭먼트", "비주얼 타깃"], "symptoms": ["장면마다 색감과 분위기가 제각각이라 같은 게임 같지 않아요", "우리 게임만의 비주얼 톤을 정해야 해요"] },
+  { "term": "텔레메트리/히트맵", "en": ["telemetry", "heatmaps", "gameplay analytics"], "alt": ["플레이 로그", "데스 히트맵", "분석 데이터"], "symptoms": ["유저들이 어디서 제일 많이 죽는지 알고 싶어요", "아무도 안 가는 맵 구역이 있는지 데이터로 보고 싶어요"] },
+  { "term": "플레이테스트", "en": ["playtesting", "playtest", "user testing"], "alt": ["플테", "유저 테스트", "FGT"], "symptoms": ["우리끼리는 쉬운데 처음 하는 사람이 튜토리얼에서 막혀요", "실제 플레이어가 어디서 지루해하는지 모르겠어요"] },
+  { "term": "크래시 리포팅", "en": ["crash reporting", "crash dumps", "symbolicated stack traces"], "alt": ["크래시 리포트", "덤프 수집", "크래시 로그"], "symptoms": ["유저들이 게임이 튕긴다는데 우리 PC에선 재현이 안 돼요", "출시 빌드에서만 튕기는데 원인을 모르겠어요"] },
+  { "term": "회귀 이분 탐색", "en": ["regression bisection", "git bisect", "binary search over builds"], "alt": ["바이섹트", "이분 탐색", "범인 커밋 찾기"], "symptoms": ["지난주 빌드는 멀쩡했는데 어느 커밋부터 깨졌는지 모르겠어요", "커밋이 수백 개라 어디서 버그가 들어왔는지 찾기 막막해요"] },
+  { "term": "시각적 회귀 테스트", "en": ["visual regression testing", "screenshot comparison testing", "golden image tests"], "alt": ["스크린샷 테스트", "이미지 비교 테스트", "골든 이미지"], "symptoms": ["셰이더 하나 고쳤더니 다른 맵 조명이 몰래 바뀌어 있었어요", "화면이 깨진 걸 매번 사람이 눈으로 찾아야 해요"] }
+]
