@@ -1,0 +1,1244 @@
+{
+ "fun-a": {
+  "cat": "재미와 동기",
+  "slug": "fun",
+  "terms": [
+   {
+    "term": "코어 루프",
+    "plan": "sim"
+   },
+   {
+    "term": "메타 루프",
+    "plan": "sim"
+   },
+   {
+    "term": "몰입 상태",
+    "plan": "concept"
+   },
+   {
+    "term": "창발성",
+    "plan": "real"
+   },
+   {
+    "term": "시스템 기반 설계",
+    "plan": "real"
+   },
+   {
+    "term": "어포던스",
+    "plan": "real"
+   },
+   {
+    "term": "시그널",
+    "plan": "real"
+   },
+   {
+    "term": "발견 가능성/비밀",
+    "plan": "real"
+   },
+   {
+    "term": "가변 보상",
+    "plan": "real"
+   },
+   {
+    "term": "내재적 동기 vs 외재적 동기",
+    "plan": "concept"
+   },
+   {
+    "term": "숙련도 곡선",
+    "plan": "concept"
+   }
+  ]
+ },
+ "fun-b": {
+  "cat": "재미와 동기",
+  "slug": "fun",
+  "terms": [
+   {
+    "term": "난이도 곡선/페이싱",
+    "plan": "sim"
+   },
+   {
+    "term": "러버밴딩(난이도)",
+    "plan": "real"
+   },
+   {
+    "term": "위험 대비 보상",
+    "plan": "real"
+   },
+   {
+    "term": "의미 있는 선택",
+    "plan": "concept"
+   },
+   {
+    "term": "플레이어 주도권",
+    "plan": "sim"
+   },
+   {
+    "term": "플레이어 표현",
+    "plan": "sim"
+   },
+   {
+    "term": "샌드박스/토이박스",
+    "plan": "real"
+   },
+   {
+    "term": "환경 스토리텔링",
+    "plan": "real"
+   },
+   {
+    "term": "주변 생명감",
+    "plan": "real"
+   },
+   {
+    "term": "관심 지점 밀도",
+    "plan": "sim"
+   },
+   {
+    "term": "위니(weenie)/랜드마크(길 안내 자석)",
+    "plan": "real"
+   }
+  ]
+ },
+ "fun-c": {
+  "cat": "재미와 동기",
+  "slug": "fun",
+  "terms": [
+   {
+    "term": "황금 경로",
+    "plan": "sim"
+   },
+   {
+    "term": "브레드크럼",
+    "plan": "real"
+   },
+   {
+    "term": "온보딩/첫 사용자 경험(FTUE)",
+    "plan": "sim"
+   },
+   {
+    "term": "실행을 통한 학습",
+    "plan": "sim"
+   },
+   {
+    "term": "디제틱 UI",
+    "plan": "real"
+   },
+   {
+    "term": "사회적 존재감",
+    "plan": "sim"
+   },
+   {
+    "term": "수집/수집 완료주의",
+    "plan": "real"
+   },
+   {
+    "term": "일일 리듬/낮과 밤의 일과",
+    "plan": "real"
+   },
+   {
+    "term": "사진 모드",
+    "plan": "real"
+   },
+   {
+    "term": "재플레이성",
+    "plan": "concept"
+   }
+  ]
+ },
+ "resp": {
+  "cat": "반응성",
+  "slug": "resp",
+  "terms": [
+   {
+    "term": "체감 지연",
+    "plan": "real"
+   },
+   {
+    "term": "낙관적 UI",
+    "plan": "sim"
+   },
+   {
+    "term": "우아한 성능 저하",
+    "plan": "sim"
+   },
+   {
+    "term": "점진적 향상",
+    "plan": "sim"
+   },
+   {
+    "term": "스켈레톤 화면/플레이스홀더",
+    "plan": "real"
+   },
+   {
+    "term": "즉각적인 피드백",
+    "plan": "real"
+   },
+   {
+    "term": "디바운스/스로틀",
+    "plan": "real"
+   },
+   {
+    "term": "프리페칭",
+    "plan": "sim"
+   },
+   {
+    "term": "로딩 은폐(복도, 엘리베이터, 페이드)",
+    "plan": "sim"
+   }
+  ]
+ },
+ "ui-a": {
+  "cat": "인터페이스",
+  "slug": "ui",
+  "terms": [
+   {
+    "term": "점진적 정보 공개",
+    "plan": "real"
+   },
+   {
+    "term": "정보 단서",
+    "plan": "real"
+   },
+   {
+    "term": "시각적 계층",
+    "plan": "real"
+   },
+   {
+    "term": "게슈탈트 원리",
+    "plan": "real"
+   },
+   {
+    "term": "피츠의 법칙",
+    "plan": "sim"
+   },
+   {
+    "term": "힉의 법칙",
+    "plan": "sim"
+   },
+   {
+    "term": "회상보다 인식을",
+    "plan": "sim"
+   },
+   {
+    "term": "일관성/표준",
+    "plan": "sim"
+   },
+   {
+    "term": "멘탈 모델",
+    "plan": "concept"
+   }
+  ]
+ },
+ "ui-b": {
+  "cat": "인터페이스",
+  "slug": "ui",
+  "terms": [
+   {
+    "term": "길 찾기",
+    "plan": "real"
+   },
+   {
+    "term": "미니맵/나침반",
+    "plan": "real"
+   },
+   {
+    "term": "웨이포인트/마커",
+    "plan": "real"
+   },
+   {
+    "term": "상황별 안내",
+    "plan": "real"
+   },
+   {
+    "term": "포커스 상태/컨트롤러 탐색",
+    "plan": "real"
+   },
+   {
+    "term": "원거리에서도 읽히는 텍스트(가독성)",
+    "plan": "sim"
+   },
+   {
+    "term": "안전 영역/오버스캔",
+    "plan": "sim"
+   },
+   {
+    "term": "접근성(키 재설정, 자막, 색각 이상 모드, 모션 편안함)",
+    "plan": "real"
+   },
+   {
+    "term": "현지화",
+    "plan": "sim"
+   }
+  ]
+ },
+ "net-a": {
+  "cat": "반응성과 멀티플레이어",
+  "slug": "net",
+  "terms": [
+   {
+    "term": "서버 재조정",
+    "plan": "sim"
+   },
+   {
+    "term": "러버밴딩(네트워크)",
+    "plan": "sim"
+   },
+   {
+    "term": "엔티티 보간",
+    "plan": "sim"
+   },
+   {
+    "term": "외삽/데드레커닝",
+    "plan": "sim"
+   },
+   {
+    "term": "지연 보상/되감기",
+    "plan": "sim"
+   },
+   {
+    "term": "롤백 네트워크 코드",
+    "plan": "sim"
+   },
+   {
+    "term": "권위 있는 서버",
+    "plan": "sim"
+   },
+   {
+    "term": "틱 레이트",
+    "plan": "sim"
+   },
+   {
+    "term": "스냅샷 압축/델타 인코딩",
+    "plan": "sim"
+   },
+   {
+    "term": "관심 관리/관련성",
+    "plan": "sim"
+   },
+   {
+    "term": "지터 버퍼",
+    "plan": "sim"
+   },
+   {
+    "term": "시계 동기화",
+    "plan": "sim"
+   }
+  ]
+ },
+ "net-b": {
+  "cat": "반응성과 멀티플레이어",
+  "slug": "net",
+  "terms": [
+   {
+    "term": "입력부터 광자까지 지연",
+    "plan": "concept"
+   },
+   {
+    "term": "대역폭 예산",
+    "plan": "sim"
+   },
+   {
+    "term": "치트 저항성",
+    "plan": "sim"
+   },
+   {
+    "term": "시스템 정확성",
+    "plan": "concept"
+   },
+   {
+    "term": "활성성",
+    "plan": "concept"
+   },
+   {
+    "term": "교착 상태 없음",
+    "plan": "sim"
+   },
+   {
+    "term": "활성 교착 상태",
+    "plan": "sim"
+   },
+   {
+    "term": "기아 상태",
+    "plan": "sim"
+   },
+   {
+    "term": "경쟁 상태",
+    "plan": "sim"
+   },
+   {
+    "term": "선형화 가능성",
+    "plan": "concept"
+   },
+   {
+    "term": "직렬화 가능성",
+    "plan": "concept"
+   },
+   {
+    "term": "최종 일관성",
+    "plan": "sim"
+   }
+  ]
+ },
+ "net-c": {
+  "cat": "반응성과 멀티플레이어",
+  "slug": "net",
+  "terms": [
+   {
+    "term": "멱등성",
+    "plan": "sim"
+   },
+   {
+    "term": "원자성",
+    "plan": "sim"
+   },
+   {
+    "term": "결정론",
+    "plan": "real"
+   },
+   {
+    "term": "고정 시간 단계",
+    "plan": "real"
+   },
+   {
+    "term": "부동소수점 결정론",
+    "plan": "concept"
+   },
+   {
+    "term": "대형 월드 좌표/원점 재설정",
+    "plan": "real"
+   },
+   {
+    "term": "불변 조건",
+    "plan": "sim"
+   },
+   {
+    "term": "공허하게 참",
+    "plan": "concept"
+   },
+   {
+    "term": "퍼징",
+    "plan": "sim"
+   },
+   {
+    "term": "속성 기반 테스트",
+    "plan": "sim"
+   },
+   {
+    "term": "골든/스냅샷 테스트",
+    "plan": "sim"
+   },
+   {
+    "term": "회귀 게이트",
+    "plan": "concept"
+   }
+  ]
+ },
+ "perf-a": {
+  "cat": "성능",
+  "slug": "perf",
+  "terms": [
+   {
+    "term": "프레임 예산",
+    "plan": "sim"
+   },
+   {
+    "term": "프레임 페이싱",
+    "plan": "sim"
+   },
+   {
+    "term": "백분위 프레임 시간(p99/하위 1%)",
+    "plan": "sim"
+   },
+   {
+    "term": "히치/스터터",
+    "plan": "sim"
+   },
+   {
+    "term": "CPU 병목 vs GPU 병목",
+    "plan": "concept"
+   },
+   {
+    "term": "대역폭 병목/필레이트 병목",
+    "plan": "concept"
+   },
+   {
+    "term": "드로우 콜",
+    "plan": "sim"
+   },
+   {
+    "term": "상태 변경",
+    "plan": "sim"
+   },
+   {
+    "term": "인스턴싱/배칭",
+    "plan": "sim"
+   },
+   {
+    "term": "GPU 주도 렌더링",
+    "plan": "concept"
+   },
+   {
+    "term": "간접 드로우",
+    "plan": "concept"
+   }
+  ]
+ },
+ "perf-b": {
+  "cat": "성능",
+  "slug": "perf",
+  "terms": [
+   {
+    "term": "LOD(디테일 수준)",
+    "plan": "real"
+   },
+   {
+    "term": "HLOD",
+    "plan": "sim"
+   },
+   {
+    "term": "임포스터",
+    "plan": "sim"
+   },
+   {
+    "term": "컬링(프러스텀, 오클루전, 거리, 소형 오브젝트)",
+    "plan": "real"
+   },
+   {
+    "term": "계층적 Z 버퍼(HZB)",
+    "plan": "concept"
+   },
+   {
+    "term": "스트리밍",
+    "plan": "real"
+   },
+   {
+    "term": "에셋 압축(텍스처, 메시)",
+    "plan": "sim"
+   },
+   {
+    "term": "셰이더 사전 컴파일/파이프라인 캐시",
+    "plan": "sim"
+   },
+   {
+    "term": "셰이더 순열",
+    "plan": "concept"
+   },
+   {
+    "term": "레지스터 압박/점유율",
+    "plan": "concept"
+   }
+  ]
+ },
+ "perf-c": {
+  "cat": "성능",
+  "slug": "perf",
+  "terms": [
+   {
+    "term": "비동기 컴퓨트",
+    "plan": "concept"
+   },
+   {
+    "term": "시간 분할/비용 분산",
+    "plan": "real"
+   },
+   {
+    "term": "잡 시스템/멀티스레딩",
+    "plan": "sim"
+   },
+   {
+    "term": "데이터 지향 설계/캐시 지역성",
+    "plan": "concept"
+   },
+   {
+    "term": "메모리 풀/할당 없는 프레임",
+    "plan": "sim"
+   },
+   {
+    "term": "동적 해상도/업스케일링",
+    "plan": "real"
+   },
+   {
+    "term": "가변 레이트 셰이딩(VRS)",
+    "plan": "sim"
+   },
+   {
+    "term": "프로파일링/GPU 타이머",
+    "plan": "sim"
+   },
+   {
+    "term": "오버드로우",
+    "plan": "real"
+   },
+   {
+    "term": "열 스로틀링",
+    "plan": "concept"
+   }
+  ]
+ },
+ "light-a": {
+  "cat": "빛",
+  "slug": "light",
+  "terms": [
+   {
+    "term": "PBR(물리 기반 렌더링)",
+    "plan": "concept"
+   },
+   {
+    "term": "선형 색 공간",
+    "plan": "real"
+   },
+   {
+    "term": "HDR 렌더링",
+    "plan": "sim"
+   },
+   {
+    "term": "전역 조명(GI)",
+    "plan": "sim"
+   },
+   {
+    "term": "다중 바운스 GI",
+    "plan": "sim"
+   },
+   {
+    "term": "경로 추적",
+    "plan": "sim"
+   },
+   {
+    "term": "레이 트레이싱(하드웨어 레이 쿼리)",
+    "plan": "concept"
+   },
+   {
+    "term": "BVH/BLAS/TLAS",
+    "plan": "sim"
+   },
+   {
+    "term": "래디언스 캐시/이러디언스 캐시",
+    "plan": "concept"
+   }
+  ]
+ },
+ "light-b": {
+  "cat": "빛",
+  "slug": "light",
+  "terms": [
+   {
+    "term": "DDGI(동적 확산 GI 프로브)",
+    "plan": "concept"
+   },
+   {
+    "term": "서펠",
+    "plan": "concept"
+   },
+   {
+    "term": "복셀 GI",
+    "plan": "sim"
+   },
+   {
+    "term": "스크린 스페이스 GI(SSGI)",
+    "plan": "concept"
+   },
+   {
+    "term": "ReSTIR(DI/GI)",
+    "plan": "concept"
+   },
+   {
+    "term": "중요도 샘플링",
+    "plan": "sim"
+   },
+   {
+    "term": "다음 이벤트 추정",
+    "plan": "sim"
+   },
+   {
+    "term": "러시안 룰렛",
+    "plan": "sim"
+   }
+  ]
+ },
+ "light-c": {
+  "cat": "빛",
+  "slug": "light",
+  "terms": [
+   {
+    "term": "라이트 프로브/반사 프로브",
+    "plan": "concept"
+   },
+   {
+    "term": "이미지 기반 조명(IBL)",
+    "plan": "concept"
+   },
+   {
+    "term": "면광원",
+    "plan": "sim"
+   },
+   {
+    "term": "광도 기반 광원/IES 프로파일",
+    "plan": "concept"
+   },
+   {
+    "term": "라이트 클러스터링/타일 기반 조명",
+    "plan": "sim"
+   },
+   {
+    "term": "발광 표면",
+    "plan": "real"
+   },
+   {
+    "term": "코스틱스",
+    "plan": "sim"
+   },
+   {
+    "term": "물리 기반 태양과 하늘 강도",
+    "plan": "concept"
+   }
+  ]
+ },
+ "shadow": {
+  "cat": "그림자 및 어둠",
+  "slug": "shadow",
+  "terms": [
+   {
+    "term": "섀도 맵",
+    "plan": "sim"
+   },
+   {
+    "term": "캐스케이드 섀도 맵",
+    "plan": "concept"
+   },
+   {
+    "term": "가상 섀도 맵",
+    "plan": "concept"
+   },
+   {
+    "term": "레이 트레이싱 그림자",
+    "plan": "sim"
+   },
+   {
+    "term": "PCF/PCSS 소프트 섀도",
+    "plan": "sim"
+   },
+   {
+    "term": "접점 그림자",
+    "plan": "real"
+   },
+   {
+    "term": "섀도 바이어스/아크네/피터패닝",
+    "plan": "sim"
+   },
+   {
+    "term": "앰비언트 오클루전(SSAO/GTAO/RTAO)",
+    "plan": "sim"
+   },
+   {
+    "term": "스펙큘러 오클루전",
+    "plan": "concept"
+   },
+   {
+    "term": "벤트 노멀",
+    "plan": "concept"
+   },
+   {
+    "term": "캡슐 그림자(캐릭터)",
+    "plan": "real"
+   }
+  ]
+ },
+ "mat-a": {
+  "cat": "재질 및 표면",
+  "slug": "mat",
+  "terms": [
+   {
+    "term": "BRDF",
+    "plan": "concept"
+   },
+   {
+    "term": "GGX/마이크로패싯 모델",
+    "plan": "concept"
+   },
+   {
+    "term": "다중 산란/에너지 보상",
+    "plan": "concept"
+   },
+   {
+    "term": "클리어 코트",
+    "plan": "concept"
+   },
+   {
+    "term": "쉰",
+    "plan": "concept"
+   },
+   {
+    "term": "이방성",
+    "plan": "concept"
+   },
+   {
+    "term": "서브서피스 산란(SSS)",
+    "plan": "concept"
+   },
+   {
+    "term": "반투명/투과",
+    "plan": "sim"
+   },
+   {
+    "term": "박막 간섭",
+    "plan": "concept"
+   },
+   {
+    "term": "프레넬",
+    "plan": "concept"
+   },
+   {
+    "term": "러프니스/메탈니스 워크플로",
+    "plan": "concept"
+   },
+   {
+    "term": "노멀 매핑",
+    "plan": "real"
+   },
+   {
+    "term": "패럴랙스 오클루전 매핑(POM)",
+    "plan": "concept"
+   }
+  ]
+ },
+ "mat-b": {
+  "cat": "재질 및 표면",
+  "slug": "mat",
+  "terms": [
+   {
+    "term": "변위/테셀레이션",
+    "plan": "concept"
+   },
+   {
+    "term": "디테일 맵",
+    "plan": "sim"
+   },
+   {
+    "term": "트라이플래너 매핑",
+    "plan": "concept"
+   },
+   {
+    "term": "텍스처 봄빙/안티 타일링",
+    "plan": "real"
+   },
+   {
+    "term": "데칼",
+    "plan": "real"
+   },
+   {
+    "term": "풍화/마모 마스크",
+    "plan": "real"
+   },
+   {
+    "term": "젖음/물웅덩이",
+    "plan": "sim"
+   },
+   {
+    "term": "눈/먼지 축적",
+    "plan": "real"
+   },
+   {
+    "term": "텍셀 밀도",
+    "plan": "real"
+   },
+   {
+    "term": "가상 텍스처링",
+    "plan": "concept"
+   },
+   {
+    "term": "스캔/사진측량 재질",
+    "plan": "concept"
+   },
+   {
+    "term": "재질 레이어링/블렌딩",
+    "plan": "real"
+   }
+  ]
+ },
+ "refl": {
+  "cat": "반사",
+  "slug": "refl",
+  "terms": [
+   {
+    "term": "스크린 스페이스 반사(SSR)",
+    "plan": "sim"
+   },
+   {
+    "term": "레이 트레이싱 반사",
+    "plan": "concept"
+   },
+   {
+    "term": "평면 반사",
+    "plan": "real"
+   },
+   {
+    "term": "반사 프로브/박스 투영",
+    "plan": "concept"
+   },
+   {
+    "term": "광택 반사",
+    "plan": "sim"
+   },
+   {
+    "term": "하이브리드 반사(스크린 스페이스 + 레이 트레이싱 + 프로브 폴백)",
+    "plan": "concept"
+   }
+  ]
+ },
+ "sky": {
+  "cat": "하늘, 공기 및 물",
+  "slug": "sky",
+  "terms": [
+   {
+    "term": "물리 기반 하늘/대기 산란",
+    "plan": "sim"
+   },
+   {
+    "term": "대기 원근",
+    "plan": "real"
+   },
+   {
+    "term": "볼류메트릭 포그/프록셀",
+    "plan": "sim"
+   },
+   {
+    "term": "갓 레이/빛줄기",
+    "plan": "real"
+   },
+   {
+    "term": "볼류메트릭 구름",
+    "plan": "concept"
+   },
+   {
+    "term": "참여 매질",
+    "plan": "concept"
+   },
+   {
+    "term": "높이 포그",
+    "plan": "real"
+   },
+   {
+    "term": "비/빗줄기/물보라",
+    "plan": "real"
+   },
+   {
+    "term": "FFT 바다",
+    "plan": "sim"
+   },
+   {
+    "term": "거품/흰 파도",
+    "plan": "real"
+   },
+   {
+    "term": "해안선 젖음",
+    "plan": "real"
+   },
+   {
+    "term": "수중 산란/흡수",
+    "plan": "real"
+   },
+   {
+    "term": "굴절",
+    "plan": "real"
+   }
+  ]
+ },
+ "cam-a": {
+  "cat": "카메라",
+  "slug": "cam",
+  "terms": [
+   {
+    "term": "톤 매핑(ACES/AgX)",
+    "plan": "sim"
+   },
+   {
+    "term": "노출/눈 적응",
+    "plan": "real"
+   },
+   {
+    "term": "컬러 그레이딩/LUT",
+    "plan": "real"
+   },
+   {
+    "term": "화이트 밸런스",
+    "plan": "real"
+   },
+   {
+    "term": "물리 카메라(조리개, 셔터, ISO)",
+    "plan": "concept"
+   },
+   {
+    "term": "피사계 심도/보케",
+    "plan": "real"
+   },
+   {
+    "term": "모션 블러",
+    "plan": "real"
+   },
+   {
+    "term": "블룸/글레어",
+    "plan": "real"
+   },
+   {
+    "term": "렌즈 플레어",
+    "plan": "real"
+   }
+  ]
+ },
+ "cam-b": {
+  "cat": "카메라",
+  "slug": "cam",
+  "terms": [
+   {
+    "term": "색수차",
+    "plan": "real"
+   },
+   {
+    "term": "비네팅",
+    "plan": "real"
+   },
+   {
+    "term": "필름 그레인/센서 노이즈",
+    "plan": "real"
+   },
+   {
+    "term": "렌즈 왜곡",
+    "plan": "real"
+   },
+   {
+    "term": "할레이션",
+    "plan": "real"
+   },
+   {
+    "term": "이미지 안정성",
+    "plan": "sim"
+   },
+   {
+    "term": "TAA(시간적 안티앨리어싱)",
+    "plan": "sim"
+   },
+   {
+    "term": "TAAU/시간적 업스케일링",
+    "plan": "sim"
+   },
+   {
+    "term": "MSAA/FXAA/SMAA",
+    "plan": "sim"
+   }
+  ]
+ },
+ "cam-c": {
+  "cat": "카메라",
+  "slug": "cam",
+  "terms": [
+   {
+    "term": "고스팅",
+    "plan": "sim"
+   },
+   {
+    "term": "디스오클루전",
+    "plan": "sim"
+   },
+   {
+    "term": "모션 벡터",
+    "plan": "sim"
+   },
+   {
+    "term": "디노이징(SVGF/a-trous)",
+    "plan": "sim"
+   },
+   {
+    "term": "스펙큘러 앨리어싱",
+    "plan": "sim"
+   },
+   {
+    "term": "밉 매핑",
+    "plan": "real"
+   },
+   {
+    "term": "이방성 필터링",
+    "plan": "concept"
+   },
+   {
+    "term": "시간적 안정성/깜빡임",
+    "plan": "sim"
+   },
+   {
+    "term": "블루 노이즈/디더링",
+    "plan": "real"
+   }
+  ]
+ },
+ "geo": {
+  "cat": "지오메트리 및 디테일",
+  "slug": "geo",
+  "terms": [
+   {
+    "term": "가상화된 지오메트리/메시릿",
+    "plan": "concept"
+   },
+   {
+    "term": "메시 셰이더",
+    "plan": "concept"
+   },
+   {
+    "term": "알파 투 커버리지",
+    "plan": "concept"
+   },
+   {
+    "term": "알파 테스트 vs 알파 블렌딩",
+    "plan": "real"
+   },
+   {
+    "term": "순서 독립 투명도",
+    "plan": "sim"
+   },
+   {
+    "term": "머리카락과 털 가닥",
+    "plan": "sim"
+   },
+   {
+    "term": "천 시뮬레이션",
+    "plan": "real"
+   },
+   {
+    "term": "스키닝/블렌드 셰이프",
+    "plan": "sim"
+   },
+   {
+    "term": "실루엣 디테일",
+    "plan": "real"
+   },
+   {
+    "term": "모따기 엣지/엣지 마모",
+    "plan": "concept"
+   }
+  ]
+ },
+ "nature": {
+  "cat": "자연",
+  "slug": "nature",
+  "terms": [
+   {
+    "term": "나뭇잎 반투명",
+    "plan": "sim"
+   },
+   {
+    "term": "바람 애니메이션(줄기, 가지, 잎)",
+    "plan": "real"
+   },
+   {
+    "term": "풀 잎",
+    "plan": "real"
+   },
+   {
+    "term": "절차적 산포",
+    "plan": "real"
+   },
+   {
+    "term": "생물군계/생태 단위 규칙",
+    "plan": "real"
+   },
+   {
+    "term": "나무 성장 모델(공간 식민화, L-시스템)",
+    "plan": "real"
+   },
+   {
+    "term": "낙엽",
+    "plan": "real"
+   },
+   {
+    "term": "지형 블렌딩(오브젝트를 지면에 융합)",
+    "plan": "sim"
+   },
+   {
+    "term": "침식/수문학",
+    "plan": "real"
+   }
+  ]
+ },
+ "audio": {
+  "cat": "오디오",
+  "slug": "audio",
+  "terms": [
+   {
+    "term": "공간 오디오/HRTF",
+    "plan": "concept"
+   },
+   {
+    "term": "오클루전/옵스트럭션",
+    "plan": "concept"
+   },
+   {
+    "term": "리버브 존/컨볼루션 리버브",
+    "plan": "concept"
+   },
+   {
+    "term": "도플러 효과",
+    "plan": "sim"
+   },
+   {
+    "term": "앰비언스 배경",
+    "plan": "concept"
+   },
+   {
+    "term": "무작위 변형(피치, 볼륨)",
+    "plan": "concept"
+   },
+   {
+    "term": "오디오 LOD",
+    "plan": "concept"
+   },
+   {
+    "term": "적응형/동적 음악",
+    "plan": "concept"
+   },
+   {
+    "term": "사운드 우선순위/보이스 제한",
+    "plan": "sim"
+   }
+  ]
+ },
+ "prod": {
+  "cat": "제작 및 품질",
+  "slug": "prod",
+  "terms": [
+   {
+    "term": "킬 스위치/기능 플래그",
+    "plan": "sim"
+   },
+   {
+    "term": "블라인드 리뷰",
+    "plan": "concept"
+   },
+   {
+    "term": "참조 매칭(사진 타깃)",
+    "plan": "concept"
+   },
+   {
+    "term": "룩 개발",
+    "plan": "concept"
+   },
+   {
+    "term": "텔레메트리/히트맵",
+    "plan": "real"
+   },
+   {
+    "term": "플레이테스트",
+    "plan": "concept"
+   },
+   {
+    "term": "크래시 리포팅",
+    "plan": "concept"
+   },
+   {
+    "term": "회귀 이분 탐색",
+    "plan": "sim"
+   },
+   {
+    "term": "시각적 회귀 테스트",
+    "plan": "real"
+   }
+  ]
+ }
+}
