@@ -1,0 +1,10 @@
+{
+  "name": "tower",
+  "finish": "hd",
+  "genre": "a bright side-scrolling 2D platformer",
+  "subject": "a tall stone lighthouse tower, landmark",
+  "identity": "a tall slender stone lighthouse tower, cream stone blocks with red horizontal stripes, a small round balcony near the top, a glowing warm yellow lantern room with a dark red domed roof and a tiny flag on the tip",
+  "facing": "none",
+  "class": "prop",
+  "key": "blue"
+}

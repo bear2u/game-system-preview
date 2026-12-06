@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>게임 필 실험 노트</title>
+<title>게임 용어 실험 노트</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;600;800&display=swap">
 <style>
@@ -167,6 +167,19 @@ footer{font-size:var(--fs-s);color:var(--mute);margin-top:var(--sp-7)}
 @media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}} /* ds-allow-hardcode: 중단점 */
 @media(max-width:600px){.row,.head{grid-template-columns:minmax(0,1fr)}.hero{display:none}} /* ds-allow-hardcode: 중단점 */
 @media(max-width:600px){table{font-size:var(--fs-xs)}th,td{padding:var(--sp-1)}.stack thead{display:none}.stack tr{display:grid;padding-block:var(--sp-2);border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:var(--sp-3);border:0;padding:var(--sp-1) 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mute);flex:none}} /* ds-allow-hardcode: 중단점 */
+.catsel{font:600 var(--fs-b) var(--font-t);min-height:var(--tap);padding:var(--sp-1) var(--sp-3);border-radius:var(--r-m);border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+.catsel:focus-visible{outline:var(--rule) solid var(--real);outline-offset:2px} /* ds-allow-hardcode: 포커스 링 간격 */
+.cathead{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);align-items:baseline;margin-bottom:var(--sp-3)}
+.cathead .n{color:var(--mute);font-size:var(--fs-m)}
+.pending{margin-top:var(--sp-7)}
+.pending h3{font-size:var(--fs-h3s);margin-bottom:var(--sp-2)}
+.pending p{color:var(--mute);font-size:var(--fs-s);margin:0 0 var(--sp-3)}
+.prow{display:grid;grid-template-columns:var(--name-col) minmax(0,1fr) auto;gap:var(--sp-2) var(--sp-4);align-items:center;padding-block:var(--sp-2);border-top:1px solid var(--line)}
+.prow a{color:var(--ink);font-weight:600}
+.prow .sbar{margin:0;max-width:none}
+.prow .n{font-size:var(--fs-s);color:var(--mute);white-space:nowrap}
+.left{background:var(--line)}
+@media(max-width:600px){.prow{grid-template-columns:minmax(0,1fr) auto}.prow .sbar{grid-column:1/-1;grid-row:2}} /* ds-allow-hardcode: 중단점 */
 </style>
 </head>
 <body>
@@ -174,75 +187,74 @@ footer{font-size:var(--fs-s);color:var(--mute);margin-top:var(--sp-7)}
   <svg class="hills" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 Q150 10 300 60 T600 50 T900 40 T1200 60 V120 H0Z" fill="var(--hill1)"/><path d="M0 95 Q200 50 420 90 T820 80 T1200 85 V120 H0Z" fill="var(--hill2)"/></svg>
   <div class="wrap head">
     <div>
-      <h1>게임 필 용어, 2D로 직접 돌려 본 실험 노트</h1>
-      <p class="lead">용어마다 작은 2D 게임 장면을 만들고, 똑같은 입력을 기능을 끈 화면(OFF)과 켠 화면(ON)에 동시에 넣어 녹화했습니다. 차이는 GIF 아래 “GIF에서 볼 것”에 적었습니다.</p>
+      <h1>게임 개발 용어, 2D로 직접 돌려 본 실험 노트</h1>
+      <p class="lead">용어마다 작은 2D 장면을 만들고, 똑같은 입력을 기능을 끈 화면(OFF)과 켠 화면(ON)에 동시에 넣어 녹화했습니다. 차이는 GIF 아래 “GIF에서 볼 것”에 적었습니다.</p>
       <ul class="nums" id="nums"></ul>
-      <nav class="toc"><a href="#feel">게임 필 데모</a><a href="#roadmap">나머지 용어 분류</a><a href="#method">만든 방법과 한계</a></nav>
+      <nav class="toc"><a href="#terms">용어 보기</a><a href="#progress">카테고리별 진행</a><a href="#method">만든 방법과 한계</a></nav>
     </div>
     <img class="hero" src="hero.png" width="89" height="88" alt="데모 주인공 스프라이트">
   </div>
   <div class="ground"></div>
 </header>
 
-<div class="bar" id="feel">
-  <div class="wrap" role="group" aria-label="데모 거르기">
+<div class="bar">
+  <div class="wrap" role="group" aria-label="용어 고르기">
+    <select class="catsel" id="cat" aria-label="카테고리"></select>
     <button class="chip" data-k="all" aria-pressed="true">전체</button>
     <button class="chip" data-k="real" aria-pressed="false">실제 동작</button>
     <button class="chip" data-k="sim" aria-pressed="false">시뮬레이션</button>
     <button class="chip" data-k="concept" aria-pressed="false">개념 시각화</button>
-    <input id="q" type="search" placeholder="용어 검색 (예: 점프, 카메라)" aria-label="용어 검색">
+    <input id="q" type="search" placeholder="모든 카테고리에서 검색" aria-label="용어 검색">
     <span class="count" id="count"></span>
   </div>
 </div>
 
 <main>
-<section class="band"><div class="wrap">
+<section class="band" id="terms"><div class="wrap">
+  <div class="cathead"><h2 id="catTitle"></h2><span class="n" id="catN"></span></div>
   <div class="legend">
     <span><i class="sw" style="background:var(--real)"></i>실제 동작: 2D 게임 코드에서 그 기능이 실제로 돌아간다</span>
-    <span><i class="sw" style="background:var(--sim)"></i>시뮬레이션: 원리를 2D로 줄여 흉내 냈다(네트워크 지연, 진동 등)</span>
-    <span><i class="sw" style="background:var(--concept)"></i>개념 시각화: 감각 자체는 GIF에 담기지 않아 그래프로 보여 준다</span>
+    <span><i class="sw" style="background:var(--sim)"></i>시뮬레이션: 원리를 2D로 줄여 흉내 냈다(네트워크, 3D 렌더링 등)</span>
+    <span><i class="sw" style="background:var(--concept)"></i>개념 시각화: 직접 보여 줄 수 없어 개념 그림으로 설명한다</span>
   </div>
   <div class="grid" id="cards"></div>
   <p class="empty" id="empty" hidden>맞는 용어가 없습니다. 검색어를 지우거나 다른 분류를 골라 보세요.</p>
-</div></section>
-
-<section class="band dirt" id="roadmap"><div class="wrap">
-  <h2>나머지 270개 용어: 2D로 얼마나 보여 줄 수 있나</h2>
-  <p class="intro">아직 만들지 않은 카테고리를 같은 기준으로 나눴습니다. 계획 단계의 분류라서, 만들어 보면 바뀌는 항목이 있을 수 있습니다.</p>
-  <div class="total" id="total"></div>
-  <p class="mute totalTxt" id="totalTxt"></p>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <div class="rows" id="rows"></div>
-  <h2 class="next">이어서 만든다면</h2>
-  <div class="scroll">
-  <table class="stack">
-    <thead><tr><th>분류</th><th>개수</th><th>결과물</th><th>예상 작업량</th></tr></thead>
-    <tbody id="plan"></tbody>
-  </table>
+  <div class="pending" id="pending" hidden>
+    <h3>아직 만들지 않은 용어</h3>
+    <p>색은 계획 단계의 분류입니다. 만들면서 바뀔 수 있습니다.</p>
+    <div class="terms" id="pendingList"></div>
   </div>
+</div></section>
+
+<section class="band dirt" id="progress"><div class="wrap">
+  <h2>카테고리별 진행</h2>
+  <p class="intro" id="progTxt"></p>
+  <div class="total" id="total"></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <div id="rows"></div>
 </div></section>
 
 <section class="band" id="method"><div class="wrap">
   <h2>만든 방법과 한계</h2>
   <ol class="route">
-    <li><b>에셋</b>/generate2dsprite로 주인공과 젤리 마스터 이미지를 만들고(로컬 Codex CLI 경로, 각 2컷 중 선택) 게임 크기로 줄였습니다.</li>
-    <li><b>테스트 먼저</b>점프·중력·카메라·IK·네트워크 예측 같은 핵심 동작을 node:test로 먼저 쓰고 통과할 만큼만 구현했습니다.</li>
+    <li><b>에셋</b>/generate2dsprite로 주인공, 젤리, 보석, 상자, 나무, 마을 주민, 등대 마스터 이미지를 만들고(로컬 Codex CLI 경로) 게임 크기로 줄였습니다.</li>
+    <li><b>테스트 먼저</b>데모의 핵심 동작을 node:test로 먼저 쓰고 통과할 만큼만 구현했습니다.</li>
     <li><b>같은 입력</b>60Hz 고정 시간 단계로 돌려, 같은 스크립트 입력이 OFF와 ON 화면에 똑같이 들어갑니다.</li>
-    <li><b>녹화</b>헤드리스 Chromium에서 프레임을 뽑고 ffmpeg로 GIF를 만들었습니다. 일부 순간은 0.5배·0.25배 슬로모입니다.</li>
-    <li><b>눈으로 확인</b>모든 GIF를 프레임 시트로 펼쳐 OFF와 ON 차이가 실제로 보이는지 확인했습니다.</li>
+    <li><b>녹화</b>헤드리스 Chromium에서 프레임을 뽑고 ffmpeg로 GIF를 만들었습니다. 일부 순간은 슬로모입니다.</li>
+    <li><b>눈으로 확인</b>모든 GIF를 프레임 시트로 펼쳐 차이가 실제로 보이는지 확인했습니다.</li>
   </ol>
   <div class="two">
     <div><h3>믿어도 되는 것</h3><ul>
       <li>“실제 동작” 카드의 ON/OFF 차이는 게임 코드의 설정값 하나를 바꾼 결과이고, 대부분 자동 테스트가 그 동작을 검증합니다(카드의 “검증 테스트”).</li>
       <li>같은 입력, 같은 시작 위치라서 결과 차이는 기능 차이에서만 나옵니다.</li>
+      <li>정의와 “AI에게 시킬 때”, “판단 기준”은 원문 가이드의 문장을 그대로 옮겼습니다.</li>
     </ul></div>
     <div><h3>주의할 것</h3><ul>
-      <li>소리와 진동은 GIF에 담기지 않습니다. 피드백 레이어링·햅틱·적응형 트리거는 아이콘과 그래프로 대신 보여 줍니다.</li>
-      <li>모션 매칭·IK·래그돌은 이미지 스프라이트가 아니라 코드로 그린 인형입니다.</li>
-      <li>행동 예고의 “플레이어”는 신호를 보고 0.33초 뒤에 점프하는 가상의 사람입니다. 감도 곡선은 두 화면에 미리 정한 똑같은 스틱 입력을 넣었습니다.</li>
-      <li>클라이언트 측 예측은 한 페이지 안에서 왕복 400ms 지연을 흉내 낸 것이지 실제 서버가 아닙니다.</li>
+      <li>소리와 진동은 GIF에 담기지 않습니다. 오디오와 햅틱 용어는 파형, 아이콘, 그래프로 대신 보여 줍니다.</li>
+      <li>3D 렌더링 용어(그림자, 반사, 재질, 빛)는 같은 원리를 2D로 옮긴 시뮬레이션이거나 개념 그림입니다. 실제 3D 엔진 화면이 아닙니다.</li>
+      <li>네트워크 용어는 한 페이지 안에서 지연과 패킷 손실을 흉내 낸 것이지 실제 서버가 아닙니다.</li>
+      <li>일부 데모의 “플레이어”는 정해진 규칙으로 움직이는 가상의 사람입니다. 해당 카드의 “GIF에서 볼 것”에 적었습니다.</li>
     </ul></div>
   </div>
   <footer id="foot"></footer>
@@ -254,52 +266,66 @@ footer{font-size:var(--fs-s);color:var(--mute);margin-top:var(--sp-7)}
 const DATA = /*DATA*/null;
 const KIND = { real: '실제 동작', sim: '시뮬레이션', concept: '개념 시각화' };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const all = [...DATA.feel.map((t) => ({ ...t, cat: '게임 필' })), ...DATA.extra];
-const tally = (list) => list.reduce((a, t) => (a[t.kind]++, a), { real: 0, sim: 0, concept: 0 });
-const ft = tally(all);
-const roadAll = DATA.roadmap.flatMap((c) => c.items);
-const rt = tally(roadAll);
+const items = DATA.cats.flatMap((c) => c.items.map((t) => ({ ...t, slug: c.slug })));
+const done = items.filter((t) => t.status === 'done');
+const tally = (list, key = 'kind') => list.reduce((a, t) => (a[t[key]] = (a[t[key]] || 0) + 1, a), { real: 0, sim: 0, concept: 0 });
+const dt = tally(done);
 document.getElementById('nums').innerHTML = [
-  [all.length, '개 용어를 GIF로'],
-  [ft.real, '실제 동작'],
-  [ft.sim + ft.concept, '시뮬레이션·시각화'],
+  [`${done.length}/${items.length}`, '용어를 GIF로'],
+  [dt.real, '실제 동작'],
+  [dt.sim, '시뮬레이션'],
+  [dt.concept, '개념 시각화'],
   [DATA.tests, '자동 테스트 통과'],
-  [roadAll.length, '남은 용어 분류'],
-].map(([n, l]) => `<li><b>${n}</b><span>${esc(l)}</span></li>`).join('');
+].map(([n, l]) => `<li><b>${esc(n)}</b><span>${esc(l)}</span></li>`).join('');
 
-const card = (t, i) => `<article class="card" data-k="${t.kind}" data-s="${esc((t.term + ' ' + t.def + ' ' + t.cat).toLowerCase())}">
-  <img src="gifs/${esc(t.demo)}.gif" width="640" height="204" loading="${i < 2 ? 'eager' : 'lazy'}" alt="${esc(t.term)} OFF와 ON 비교 GIF">
+const card = (t, i) => `<article class="card" data-k="${t.kind}">
+  <img src="gifs/${esc(t.demo)}.gif" width="640" height="204" loading="${i < 2 ? 'eager' : 'lazy'}" alt="${esc(t.term)} 데모 GIF">
   <div class="body">
     <div class="top"><h3>${esc(t.term)}</h3><span class="kind ${t.kind}">${KIND[t.kind]}</span><span class="cat">${esc(t.cat)}</span></div>
     <p>${esc(t.def)}</p>
     <p class="watch"><span class="lbl">GIF에서 볼 것</span>${esc(t.watch)}</p>
     <div class="ask"><p><span class="lbl">${t.ask ? 'AI에게 시킬 때' : '판단 기준'}</span>${esc(t.ask || t.judge)}</p>${t.ask ? `<button class="copy" data-copy="${esc(t.ask)}">복사</button>` : ''}</div>
-    <details><summary>검증 테스트와 데모 파일</summary><p>데모: <code>demos/${esc(t.demo)}.js</code></p>${t.tests.length ? `<ul>${t.tests.map((n) => `<li><code>${esc(n)}</code></li>`).join('')}</ul>` : '<p>이 데모는 연출 비교라 따로 단위 테스트가 없습니다. 장면 프레임을 눈으로 확인했습니다.</p>'}</details>
+    <details><summary>검증 테스트와 데모 파일</summary><p>데모: <code>demos/${esc(t.demo)}.js</code></p>${t.tests && t.tests.length ? `<ul>${t.tests.map((n) => `<li><code>${esc(n)}</code></li>`).join('')}</ul>` : '<p>연출이나 개념 비교라 따로 단위 테스트가 없습니다. 장면 프레임을 눈으로 확인했습니다.</p>'}</details>
   </div>
 </article>`;
-const cards = document.getElementById('cards');
-cards.innerHTML = all.map(card).join('');
 
-let kind = 'all';
+const sel = document.getElementById('cat');
+sel.innerHTML = DATA.cats.map((c) => {
+  const n = c.items.filter((t) => t.status === 'done').length;
+  return `<option value="${esc(c.slug)}">${esc(c.cat)} (${n}/${c.items.length})</option>`;
+}).join('');
+const cards = document.getElementById('cards');
 const q = document.getElementById('q');
-const apply = () => {
+let kind = 'all';
+let cur = DATA.cats[0].slug;
+
+const render = () => {
   const s = q.value.trim().toLowerCase();
-  let n = 0;
-  for (const el of cards.children) {
-    const show = (kind === 'all' || el.dataset.k === kind) && (!s || el.dataset.s.includes(s));
-    el.hidden = !show;
-    if (show) n++;
-  }
-  document.getElementById('count').textContent = `${n}개 표시`;
-  document.getElementById('empty').hidden = n > 0;
+  const c = DATA.cats.find((x) => x.slug === cur) || DATA.cats[0];
+  const pool = s ? done.filter((t) => (t.term + ' ' + t.def + ' ' + t.cat).toLowerCase().includes(s)) : done.filter((t) => t.slug === c.slug);
+  const shown = pool.filter((t) => kind === 'all' || t.kind === kind);
+  cards.innerHTML = shown.map(card).join('');
+  document.getElementById('catTitle').textContent = s ? `“${q.value.trim()}” 검색 결과` : c.cat;
+  const cn = c.items.filter((t) => t.status === 'done').length;
+  document.getElementById('catN').textContent = s ? '모든 카테고리' : `${cn}/${c.items.length}개 완료`;
+  document.getElementById('count').textContent = `${shown.length}개 표시`;
+  document.getElementById('empty').hidden = shown.length > 0;
+  const pend = s ? [] : c.items.filter((t) => t.status !== 'done');
+  document.getElementById('pending').hidden = pend.length === 0;
+  document.getElementById('pendingList').innerHTML = pend.map((t) => `<span class="t ${esc(t.plan || 'concept')}">${esc(t.term)}</span>`).join('');
 };
+const go = (slug) => {
+  if (!DATA.cats.some((c) => c.slug === slug)) slug = DATA.cats[0].slug;
+  cur = slug; sel.value = slug; render();
+};
+sel.addEventListener('change', () => { q.value = ''; location.hash = `c-${sel.value}`; });
+addEventListener('hashchange', () => { const m = /^#c-(.+)$/.exec(location.hash); if (m) { q.value = ''; go(m[1]); document.getElementById('terms').scrollIntoView(); } });
 for (const b of document.querySelectorAll('.chip')) b.addEventListener('click', () => {
   kind = b.dataset.k;
   for (const o of document.querySelectorAll('.chip')) o.setAttribute('aria-pressed', String(o === b));
-  apply();
+  render();
 });
-q.addEventListener('input', apply);
-apply();
+q.addEventListener('input', render);
 cards.addEventListener('click', async (e) => {
   const b = e.target.closest('.copy');
   if (!b) return;
@@ -307,19 +333,21 @@ cards.addEventListener('click', async (e) => {
   catch { b.textContent = '복사 안 됨'; }
   setTimeout(() => { b.textContent = '복사'; }, 1500);
 });
+go((/^#c-(.+)$/.exec(location.hash) || [])[1]);
 
 const COL = { real: 'var(--real)', sim: 'var(--sim)', concept: 'var(--concept)' };
 const INK = { real: 'var(--real-ink)', sim: 'var(--sim-ink)', concept: 'var(--concept-ink)' };
-const seg = (k, n, tot, label) => `<div style="width:${(n / tot) * 100}%;background:${COL[k]};color:${INK[k]}" title="${KIND[k]} ${n}">${label ? `${KIND[k]} ${n}` : ''}</div>`;
-document.getElementById('total').innerHTML = ['real', 'sim', 'concept'].map((k) => seg(k, rt[k], roadAll.length, true)).join('');
-document.getElementById('totalTxt').textContent = `${roadAll.length}개 중 실제 2D 동작으로 만들 수 있는 것 ${rt.real}개, 2D 시뮬레이션으로 원리를 보여 줄 것 ${rt.sim}개, GIF보다 설명 그림이 맞는 것 ${rt.concept}개.`;
-document.getElementById('rows').innerHTML = DATA.roadmap.map((c) => {
-  const k = tally(c.items);
-  return `<div class="row"><div><h3>${esc(c.cat)}</h3><span class="n">${c.items.length}개 · 실제 ${k.real} · 시뮬 ${k.sim} · 개념 ${k.concept}</span>
-  <div class="sbar">${['real', 'sim', 'concept'].map((x) => seg(x, k[x], c.items.length, false)).join('')}</div></div>
-  <div class="terms">${c.items.map((t) => `<span class="t ${t.kind}">${esc(t.term)}</span>`).join('')}</div></div>`;
+const seg = (k, n, tot, label) => n ? `<div style="width:${(n / tot) * 100}%;background:${COL[k]};color:${INK[k]}" title="${KIND[k]} ${n}">${label ? `${KIND[k]} ${n}` : ''}</div>` : '';
+const left = (n, tot, label) => n ? `<div class="left" style="width:${(n / tot) * 100}%" title="진행 전 ${n}">${label ? `진행 전 ${n}` : ''}</div>` : '';
+document.getElementById('progTxt').textContent = `${items.length}개 중 ${done.length}개를 만들었습니다. 실제 동작 ${dt.real}, 시뮬레이션 ${dt.sim}, 개념 시각화 ${dt.concept}, 남은 용어 ${items.length - done.length}.`;
+document.getElementById('total').innerHTML = ['real', 'sim', 'concept'].map((k) => seg(k, dt[k], items.length, true)).join('') + left(items.length - done.length, items.length, true);
+document.getElementById('rows').innerHTML = DATA.cats.map((c) => {
+  const d = c.items.filter((t) => t.status === 'done');
+  const k = tally(d);
+  return `<div class="prow"><a href="#c-${esc(c.slug)}">${esc(c.cat)}</a>
+  <div class="sbar">${['real', 'sim', 'concept'].map((x) => seg(x, k[x], c.items.length, false)).join('')}${left(c.items.length - d.length, c.items.length, false)}</div>
+  <span class="n">${d.length}/${c.items.length} · 실제 ${k.real} · 시뮬 ${k.sim} · 개념 ${k.concept}</span></div>`;
 }).join('');
-document.getElementById('plan').innerHTML = DATA.plan.map((p) => `<tr><td>${esc(p.kind)}</td><td class="num">${p.n}개</td><td>${esc(p.out)}</td><td>${esc(p.effort)}</td></tr>`).join('');
 document.getElementById('foot').textContent = DATA.foot;
 }
 </script>

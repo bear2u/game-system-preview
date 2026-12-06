@@ -1,0 +1,25 @@
+{
+  "schema": "generate2dsprite.master_spec.v1",
+  "name": "gem",
+  "subject": "a collectible gem pickup, single object",
+  "identity": "a faceted round-cut crystal gem, bright sky-blue with lighter cyan facets, a crisp white sparkle highlight on its upper left facet, a thin darker blue outline on the lower facets",
+  "pose": null,
+  "recap": "collectible gem pickup, single object (a faceted round-cut crystal gem, bright sky-blue with lighter cyan facets, a crisp white sparkle highlight on its upper left facet, a thin darker blue outline on the lower facets)",
+  "facing": "none",
+  "facing_parts": null,
+  "view": null,
+  "class": "prop",
+  "finish": "hd",
+  "key": "#FF00FF",
+  "genre": "a bright side-scrolling 2D platformer",
+  "pronoun": "they",
+  "identity_ref": null,
+  "style_ref": {
+    "path": "../hero/master_rgba.png",
+    "sha256": "003fbb880c75354ce7fa0e564e029a3f458ed740ec0a328b44fa1736acd47c84"
+  },
+  "allowed_text": null,
+  "extra_bans": [],
+  "opaque_parts": null,
+  "extra": null
+}

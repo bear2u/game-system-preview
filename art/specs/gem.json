@@ -1,0 +1,10 @@
+{
+  "name": "gem",
+  "finish": "hd",
+  "genre": "a bright side-scrolling 2D platformer",
+  "subject": "a collectible gem pickup, single object",
+  "identity": "a faceted round-cut crystal gem, bright sky-blue with lighter cyan facets, a crisp white sparkle highlight on its upper left facet, a thin darker blue outline on the lower facets",
+  "facing": "none",
+  "class": "prop",
+  "key": "magenta"
+}

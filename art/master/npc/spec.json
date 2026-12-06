@@ -1,0 +1,25 @@
+{
+  "schema": "generate2dsprite.master_spec.v1",
+  "name": "npc",
+  "subject": "a friendly villager, full body",
+  "identity": "chibi proportions (head about one third of body height), an old village shopkeeper with a round face, small round glasses, a white bushy moustache, a mustard-yellow knitted cap, a dark green apron over a light blue shirt, brown trousers and brown shoes, hands clasped in front",
+  "pose": null,
+  "recap": "friendly villager, full body (chibi proportions (head about one third of body height), an old village shopkeeper with a round face, small round glasses, a white bushy moustache, a mustard-yellow knitted cap, a dark green apron over a light blue shirt, brown trousers and brown shoes, hands clasped in front)",
+  "facing": "left",
+  "facing_parts": null,
+  "view": null,
+  "class": "mob",
+  "finish": "hd",
+  "key": "#FF00FF",
+  "genre": "a bright side-scrolling 2D platformer",
+  "pronoun": "they",
+  "identity_ref": null,
+  "style_ref": {
+    "path": "../hero/master_rgba.png",
+    "sha256": "003fbb880c75354ce7fa0e564e029a3f458ed740ec0a328b44fa1736acd47c84"
+  },
+  "allowed_text": null,
+  "extra_bans": [],
+  "opaque_parts": null,
+  "extra": null
+}

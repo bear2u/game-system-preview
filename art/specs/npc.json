@@ -1,0 +1,10 @@
+{
+  "name": "npc",
+  "finish": "hd",
+  "genre": "a bright side-scrolling 2D platformer",
+  "subject": "a friendly villager, full body",
+  "identity": "chibi proportions (head about one third of body height), an old village shopkeeper with a round face, small round glasses, a white bushy moustache, a mustard-yellow knitted cap, a dark green apron over a light blue shirt, brown trousers and brown shoes, hands clasped in front",
+  "facing": "left",
+  "class": "mob",
+  "key": "magenta"
+}

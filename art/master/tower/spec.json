@@ -1,0 +1,25 @@
+{
+  "schema": "generate2dsprite.master_spec.v1",
+  "name": "tower",
+  "subject": "a tall stone lighthouse tower, landmark",
+  "identity": "a tall slender stone lighthouse tower, cream stone blocks with red horizontal stripes, a small round balcony near the top, a glowing warm yellow lantern room with a dark red domed roof and a tiny flag on the tip",
+  "pose": null,
+  "recap": "tall stone lighthouse tower, landmark (a tall slender stone lighthouse tower, cream stone blocks with red horizontal stripes, a small round balcony near the top, a glowing warm yellow lantern room with a dark red domed roof and a tiny flag on the tip)",
+  "facing": "none",
+  "facing_parts": null,
+  "view": null,
+  "class": "prop",
+  "finish": "hd",
+  "key": "#0000FF",
+  "genre": "a bright side-scrolling 2D platformer",
+  "pronoun": "they",
+  "identity_ref": null,
+  "style_ref": {
+    "path": "../hero/master_rgba.png",
+    "sha256": "003fbb880c75354ce7fa0e564e029a3f458ed740ec0a328b44fa1736acd47c84"
+  },
+  "allowed_text": null,
+  "extra_bans": [],
+  "opaque_parts": null,
+  "extra": null
+}

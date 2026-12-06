@@ -1,13 +1,22 @@
-// guide/index.html 생성: data/terms.mjs + 실제 테스트 실행 결과를 템플릿에 넣는다.
-// 사용법: node tools/build-guide.mjs
-import { readFileSync, writeFileSync, copyFileSync, statSync, readdirSync } from 'node:fs';
+// guide/index.html 생성: 원문 용어(data/source-terms.json) + 작업 결과 + 실제 테스트 실행 결과.
+// 사용법: node tools/build-guide.mjs [--strict]   (--strict: 진행 전 용어가 하나라도 있으면 실패)
+import { readFileSync, writeFileSync, copyFileSync, statSync, readdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 import { GAME_FEEL, PILOT_SIM, ROADMAP } from '../data/terms.mjs';
+import { mergeTerms } from './guide-data.mjs';
+
+const SLUG = {
+  '게임 필': 'feel', '재미와 동기': 'fun', '반응성': 'resp', '인터페이스': 'ui', '반응성과 멀티플레이어': 'net',
+  '성능': 'perf', '빛': 'light', '그림자 및 어둠': 'shadow', '재질 및 표면': 'mat', '반사': 'refl',
+  '하늘, 공기 및 물': 'sky', '카메라': 'cam', '지오메트리 및 디테일': 'geo', '자연': 'nature', '오디오': 'audio', '제작 및 품질': 'prod',
+};
+const testFiles = readdirSync('test').filter((f) => f.endsWith('.test.js')).map((f) => `test/${f}`);
 
 function passingTests() {
   let out;
   try {
-    out = execFileSync('node', ['--test', ...readdirSync('test').filter((f) => f.endsWith('.test.js')).map((f) => `test/${f}`)], { encoding: 'utf8' });
+    out = execFileSync('node', ['--test', ...testFiles], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   } catch (e) {
     throw new Error(`테스트 실패: 가이드를 만들지 않습니다.\n${e.stdout || e.message}`);
   }
@@ -17,22 +26,42 @@ function passingTests() {
   return pass;
 }
 
-const all = [...GAME_FEEL, ...PILOT_SIM];
-const gifBytes = all.reduce((n, t) => n + statSync(`guide/gifs/${t.demo}.gif`).size, 0);
-const road = ROADMAP.flatMap((c) => c.items);
-const n = (k) => road.filter((t) => t.kind === k).length;
+const testNames = new Set(testFiles.flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/test\('([^']+)'/g)].map((m) => m[1])));
+const mtime = (p) => statSync(p).mtimeMs;
+const gifInfo = (id) => {
+  const gif = `guide/gifs/${id}.gif`, demo = `demos/${id}.js`;
+  if (!existsSync(gif) || !existsSync(demo)) return { exists: false };
+  return { exists: true, gifMtime: mtime(gif), demoMtime: mtime(demo) };
+};
 
+const source = JSON.parse(readFileSync('data/source-terms.json', 'utf8'));
+const catFiles = existsSync('data/cats') ? readdirSync('data/cats').filter((f) => f.endsWith('.mjs')).sort() : [];
+const fromCats = [];
+for (const f of catFiles) fromCats.push(...(await import(pathToFileURL(`data/cats/${f}`).href)).default);
+const done = [
+  ...GAME_FEEL.map((t) => ({ ...t, cat: '게임 필' })),
+  ...PILOT_SIM,
+  ...fromCats,
+];
+
+const { cats, errors } = mergeTerms({ source, done, testNames, gifInfo });
+if (errors.length) throw new Error(`가이드 데이터 오류 ${errors.length}건:\n${errors.join('\n')}`);
+const norm = (s) => s.replace(/\s+/g, '');
+const planned = (cat, term) => ROADMAP.find((c) => c.cat === cat)?.items.find((i) => norm(i.term) === norm(term))?.kind;
+for (const c of cats) {
+  c.slug = SLUG[c.cat];
+  if (!c.slug) throw new Error(`카테고리 slug 없음: ${c.cat}`);
+  for (const t of c.items) if (t.status !== 'done') t.plan = planned(c.cat, t.term) || 'concept';
+}
+const pending = cats.flatMap((c) => c.items).filter((t) => t.status !== 'done');
+if (process.argv.includes('--strict') && pending.length) throw new Error(`진행 전 용어 ${pending.length}개: ${pending.map((t) => t.term).join(', ')}`);
+
+const doneItems = cats.flatMap((c) => c.items).filter((t) => t.status === 'done');
+const gifBytes = doneItems.reduce((n, t) => n + statSync(`guide/gifs/${t.demo}.gif`).size, 0);
 const data = {
-  feel: GAME_FEEL,
-  extra: PILOT_SIM,
-  roadmap: ROADMAP,
+  cats,
   tests: passingTests(),
-  plan: [
-    { kind: '실제 동작', n: n('real'), out: '이번과 같은 OFF/ON 비교 GIF. 2D 게임 코드에서 기능을 실제로 켜고 끈다.', effort: '게임 필 묶음의 약 2.3배. 적·소품·타일 스프라이트와 배경 몇 장을 더 만들어야 한다.' },
-    { kind: '시뮬레이션', n: n('sim'), out: '원리를 2D 장면이나 그래프로 줄인 GIF(네트워크 지연, 섀도 맵, LOD 전환 등). 카드에 시뮬레이션이라고 표시한다.', effort: '게임 필 묶음의 약 2.5~3배. 3D 렌더링 용어는 2D로 옮기는 설계가 데모마다 따로 필요하다.' },
-    { kind: '개념 시각화', n: n('concept'), out: 'GIF 대신 설명 그림 한 장과 판단 기준 카드. “실제 테스트”라고 부르지 않는다.', effort: '게임 필 묶음의 약 0.5배.' },
-  ],
-  foot: `만든 날짜 2026-12-06 · 스프라이트: /generate2dsprite, 경로 local:codex-cli(구독 사용, API 요금 기록 없음) · GIF ${all.length}개, 합계 ${(gifBytes / 1048576).toFixed(1)}MB · 데이터: data/terms.mjs · 작업량 기준: 게임 필 묶음(GIF 38개)은 파일 시각으로 약 35분, 플랜 5시간 한도의 약 6%를 썼다`,
+  foot: `마지막 생성 ${new Date().toLocaleDateString('sv-SE')} · 스프라이트: /generate2dsprite, 경로 local:codex-cli(구독 사용, API 요금 기록 없음) · GIF ${doneItems.length}개, 합계 ${(gifBytes / 1048576).toFixed(1)}MB · 원문: data/source-guide.md`,
 };
 
 const tpl = readFileSync('tools/guide-template.html', 'utf8');
@@ -40,4 +69,4 @@ if (!tpl.includes('/*DATA*/null')) throw new Error('템플릿에 /*DATA*/ 자리
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 writeFileSync('guide/index.html', tpl.replace('/*DATA*/null', json));
 copyFileSync('assets/hero.png', 'guide/hero.png');
-console.log(JSON.stringify({ out: 'guide/index.html', terms: all.length, roadmap: road.length, tests: data.tests, gifMB: +(gifBytes / 1048576).toFixed(1) }));
+console.log(JSON.stringify({ out: 'guide/index.html', done: doneItems.length, total: doneItems.length + pending.length, pending: pending.length, tests: data.tests, gifMB: +(gifBytes / 1048576).toFixed(1) }));

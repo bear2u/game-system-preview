@@ -1,0 +1,11 @@
+Create exactly ONE square image (1024x1024).
+
+Style: premium HD 2D game art for a bright side-scrolling 2D platformer: a clean, high-resolution hand-painted sprite illustration with crisp sharp edges, a clean dark outline, rich but controlled colours, cel shading with soft highlights and clear light and shadow shapes, fine readable detail, no blur, no photo-realism, no 3D render look. No text, no letters, no numbers, no logo, no watermark, no signature, no UI, no border, no frame, no grid.
+
+Reference image: the attached image is an approved in-game sprite of another character from the same game: match its art style, outline weight, shading, figure size and position on the canvas; do NOT copy that character's face, hair, outfit, equipment or colours.
+
+Subject: a friendly villager, full body, side view (profile to three-quarter), clearly FACING LEFT: their face, gaze and chest turn toward the LEFT edge of the image; forward is LEFT and their back is toward the RIGHT edge. Chibi proportions (head about one third of body height), an old village shopkeeper with a round face, small round glasses, a white bushy moustache, a mustard-yellow knitted cap, a dark green apron over a light blue shirt, brown trousers and brown shoes, hands clasped in front.
+
+Size and position: one single figure, the top of the figure (including hair, headgear, raised weapons and effects) about 35 percent below the top edge of the canvas and its lowest point about 15 percent above the bottom edge (the figure about 50 percent of the canvas height), the body a little right of centre so there is extra empty room on the LEFT side for forward motion, generous empty magenta margin on every side, nothing touching or crossing the edges. The whole figure is drawn with solid, fully opaque pixels: no transparency, no semi-transparent glow, no soft aura, nothing blended with the background.
+
+Background: solid flat pure magenta #FF00FF everywhere outside the character, no shadow, no ground, no glow on the background.

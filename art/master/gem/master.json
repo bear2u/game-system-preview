@@ -1,0 +1,177 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "0.5.0"
+  },
+  "created": "2026-12-06T04:22:01.542Z",
+  "name": "gem",
+  "subject": "a collectible gem pickup, single object",
+  "identity_recap": "collectible gem pickup, single object (a faceted round-cut crystal gem, bright sky-blue with lighter cyan facets, a crisp white sparkle highlight on its upper left facet, a thin darker blue outline on the lower facets)",
+  "facing": "none",
+  "view": "three-quarter view",
+  "finish": "hd",
+  "class": "prop",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 614,
+    "top_margin_px": 205,
+    "lead_px": 0,
+    "preset": "prop",
+    "subject_bbox": [
+      213,
+      205,
+      811,
+      819
+    ],
+    "anchor": [
+      516.5,
+      819.0
+    ],
+    "opaque_area_px": 281366,
+    "width_limited": false
+  },
+  "key": "#FF00FF",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "99a8bd07de1689d2800621014898e534af6483af7e3f6d4d2baa61cfd9fe1805",
+      "bytes": 320102,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "ba3eac0d0888e9d8399b292f3841b37c6e18dc21ab24d15565e86e79281627f3",
+      "bytes": 368442,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.png",
+      "sha256": "efde597e9049f7773a0669a03b4786a2be48fc31e8638d4eca7c06e803750b58",
+      "bytes": 1304857,
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "3c61068cd2b47105166fd366dfe810d0ea58062a169f85eaaaf60a0aaaa8987f",
+      "bytes": 1009
+    },
+    "prompt": {
+      "path": "prompt.txt",
+      "sha256": "061537c73190a53146f282096cac7a556007dc1bedb9a4ae836ac0c7f933d8c4",
+      "bytes": 1651
+    }
+  },
+  "references": [
+    {
+      "role": "style",
+      "path": "../hero/master_rgba.png",
+      "sha256": "003fbb880c75354ce7fa0e564e029a3f458ed740ec0a328b44fa1736acd47c84",
+      "bytes": 578012
+    }
+  ],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_subject_bbox": [
+      279,
+      272,
+      963,
+      974
+    ],
+    "crop_box": [
+      273,
+      266,
+      969,
+      980
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.8746438746438746,
+    "offset": [
+      -31.153846153846075,
+      -32.90313390313389
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "lanczos",
+    "premultiplied": true,
+    "alpha_floor_px": 1402,
+    "subject_parts": 1,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      255,
+      0,
+      255
+    ]
+  },
+  "route": "local:codex-cli",
+  "provenance": {
+    "command": "generate",
+    "run": "../gem-gen",
+    "take": 1,
+    "source_name": "generated.png",
+    "source_sha256": "efde597e9049f7773a0669a03b4786a2be48fc31e8638d4eca7c06e803750b58",
+    "media": {
+      "status": "ok",
+      "route": "local:codex-cli",
+      "sha256": "efde597e9049f7773a0669a03b4786a2be48fc31e8638d4eca7c06e803750b58",
+      "estimateUsd": 0.0,
+      "kind": "image",
+      "label": "Codex (local CLI)",
+      "model": "codex-image_gen",
+      "verifiedBefore": true
+    },
+    "media_cli_source": "sibling",
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        252.0,
+        3.0,
+        251.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.7653397485303806,
+      "distance_from_declared": 5.83
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.0067412682265174636,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 368625
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

@@ -1,0 +1,11 @@
+Create exactly ONE square image (1024x1024).
+
+Style: premium HD 2D game art for a bright side-scrolling 2D platformer: a clean, high-resolution hand-painted sprite illustration with crisp sharp edges, a clean dark outline, rich but controlled colours, cel shading with soft highlights and clear light and shadow shapes, fine readable detail, no blur, no photo-realism, no 3D render look. No text, no letters, no numbers, no logo, no watermark, no signature, no UI, no border, no frame, no grid.
+
+Reference image: the attached image is an approved in-game sprite of another character from the same game: match its art style, outline weight, shading, figure size and position on the canvas; do NOT copy that character's face, hair, outfit, equipment or colours.
+
+Subject: a tall stone lighthouse tower, landmark, three-quarter view. A tall slender stone lighthouse tower, cream stone blocks with red horizontal stripes, a small round balcony near the top, a glowing warm yellow lantern room with a dark red domed roof and a tiny flag on the tip.
+
+Size and position: one single object, the top of the object (including every attached part) about 20 percent below the top edge of the canvas and its lowest point about 20 percent above the bottom edge (the object about 60 percent of the canvas height), centred horizontally, generous empty blue margin on every side, nothing touching or crossing the edges. The whole object is drawn with solid, fully opaque pixels: no transparency, no semi-transparent glow, no soft aura, nothing blended with the background.
+
+Background: solid flat pure blue #0000FF everywhere outside the object, no shadow, no ground, no glow on the background.

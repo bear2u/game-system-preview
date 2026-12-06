@@ -1,0 +1,177 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "0.5.0"
+  },
+  "created": "2026-12-06T04:22:02.045Z",
+  "name": "crate",
+  "subject": "a wooden crate, single object",
+  "identity_recap": "wooden crate, single object (a sturdy square wooden crate made of warm light-brown planks, darker brown diagonal cross brace on the front face, small grey metal corner brackets, a few simple wood-grain lines)",
+  "facing": "none",
+  "view": "three-quarter view",
+  "finish": "hd",
+  "class": "prop",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 614,
+    "top_margin_px": 205,
+    "lead_px": 0,
+    "preset": "prop",
+    "subject_bbox": [
+      199,
+      205,
+      825,
+      819
+    ],
+    "anchor": [
+      469.0,
+      819.0
+    ],
+    "opaque_area_px": 366203,
+    "width_limited": false
+  },
+  "key": "#FF00FF",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "1b66ddf6662e6675254d0082ef5470dbf5f47b59643d2cf8fdd87c2090bfcc85",
+      "bytes": 490885,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "1a0500cf829f57a4f4df1ba7b1ffd5ad31214626486453e7557322243fea21ee",
+      "bytes": 565330,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.png",
+      "sha256": "197d0889e200c5a4a19bc7960fd7f122f980bf11e3041661c89fe67b6ef2b2d0",
+      "bytes": 1444265,
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "13ffb885c6e89ff8060806d9f1fb6de6159221382c252988c6d70fa0ed83a125",
+      "bytes": 991
+    },
+    "prompt": {
+      "path": "prompt.txt",
+      "sha256": "4870def56c4c996e70e7c5ce7386b9c4d2d2b3ed334c89ca8c59efbf6dbe9e68",
+      "bytes": 1641
+    }
+  },
+  "references": [
+    {
+      "role": "style",
+      "path": "../hero/master_rgba.png",
+      "sha256": "003fbb880c75354ce7fa0e564e029a3f458ed740ec0a328b44fa1736acd47c84",
+      "bytes": 578012
+    }
+  ],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_subject_bbox": [
+      257,
+      264,
+      996,
+      989
+    ],
+    "crop_box": [
+      251,
+      258,
+      1002,
+      995
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.8468965517241379,
+    "offset": [
+      -18.580689655172364,
+      -18.58068965517242
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "lanczos",
+    "premultiplied": true,
+    "alpha_floor_px": 1823,
+    "subject_parts": 1,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      255,
+      0,
+      255
+    ]
+  },
+  "route": "local:codex-cli",
+  "provenance": {
+    "command": "generate",
+    "run": "../crate-gen",
+    "take": 1,
+    "source_name": "generated.png",
+    "source_sha256": "197d0889e200c5a4a19bc7960fd7f122f980bf11e3041661c89fe67b6ef2b2d0",
+    "media": {
+      "status": "ok",
+      "route": "local:codex-cli",
+      "sha256": "197d0889e200c5a4a19bc7960fd7f122f980bf11e3041661c89fe67b6ef2b2d0",
+      "estimateUsd": 0.0,
+      "kind": "image",
+      "label": "Codex (local CLI)",
+      "model": "codex-image_gen",
+      "verifiedBefore": true
+    },
+    "media_cli_source": "sibling",
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        251.0,
+        5.0,
+        250.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.6743867788944595,
+      "distance_from_declared": 8.12
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.006637622183261699,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 511629
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

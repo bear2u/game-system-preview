@@ -1,0 +1,25 @@
+{
+  "schema": "generate2dsprite.master_spec.v1",
+  "name": "tree",
+  "subject": "a round leafy tree, full object",
+  "identity": "a cheerful round deciduous tree, a short sturdy brown trunk with a slight curve and two root bumps, a big fluffy canopy made of three overlapping rounded leaf clusters in fresh green with lighter green highlights on top",
+  "pose": null,
+  "recap": "round leafy tree, full object (a cheerful round deciduous tree, a short sturdy brown trunk with a slight curve and two root bumps, a big fluffy canopy made of three overlapping rounded leaf clusters in fresh green with lighter green highlights on top)",
+  "facing": "none",
+  "facing_parts": null,
+  "view": null,
+  "class": "prop",
+  "finish": "hd",
+  "key": "#FF00FF",
+  "genre": "a bright side-scrolling 2D platformer",
+  "pronoun": "they",
+  "identity_ref": null,
+  "style_ref": {
+    "path": "../hero/master_rgba.png",
+    "sha256": "003fbb880c75354ce7fa0e564e029a3f458ed740ec0a328b44fa1736acd47c84"
+  },
+  "allowed_text": null,
+  "extra_bans": [],
+  "opaque_parts": null,
+  "extra": null
+}

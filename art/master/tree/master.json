@@ -1,0 +1,177 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "0.5.0"
+  },
+  "created": "2026-12-06T04:22:02.555Z",
+  "name": "tree",
+  "subject": "a round leafy tree, full object",
+  "identity_recap": "round leafy tree, full object (a cheerful round deciduous tree, a short sturdy brown trunk with a slight curve and two root bumps, a big fluffy canopy made of three overlapping rounded leaf clusters in fresh green with lighter green highlights on top)",
+  "facing": "none",
+  "view": "three-quarter view",
+  "finish": "hd",
+  "class": "prop",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 614,
+    "top_margin_px": 205,
+    "lead_px": 0,
+    "preset": "prop",
+    "subject_bbox": [
+      198,
+      205,
+      826,
+      819
+    ],
+    "anchor": [
+      498.5,
+      819.0
+    ],
+    "opaque_area_px": 232069,
+    "width_limited": false
+  },
+  "key": "#FF00FF",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "d579545341bbecee43553e426b885954a838ba64bc5d542c57d831c1fecfeae8",
+      "bytes": 373995,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "915ba465591fb84274b19d0a4736a4fbd7a1f4abe5ebb46a6c9f114626e55517",
+      "bytes": 430964,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.png",
+      "sha256": "c9d248301ae9986a5557a25bf19f745ac699897cc8075ffff54a93a02b4f15b5",
+      "bytes": 1428329,
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "10cad94f5e06fc3ff7aad24d0bd9e3c0907f6eb40705a27e76a40122a73c215a",
+      "bytes": 1076
+    },
+    "prompt": {
+      "path": "prompt.txt",
+      "sha256": "27e6a727bb63f85d956b4c262abd8867ed5dc5247c748a990d79148e7669167a",
+      "bytes": 1684
+    }
+  },
+  "references": [
+    {
+      "role": "style",
+      "path": "../hero/master_rgba.png",
+      "sha256": "003fbb880c75354ce7fa0e564e029a3f458ed740ec0a328b44fa1736acd47c84",
+      "bytes": 578012
+    }
+  ],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_subject_bbox": [
+      225,
+      249,
+      1024,
+      1031
+    ],
+    "crop_box": [
+      219,
+      243,
+      1030,
+      1037
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.7851662404092071,
+    "offset": [
+      21.663682864450152,
+      9.493606138107424
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "lanczos",
+    "premultiplied": true,
+    "alpha_floor_px": 2101,
+    "subject_parts": 1,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      255,
+      0,
+      255
+    ]
+  },
+  "route": "local:codex-cli",
+  "provenance": {
+    "command": "generate",
+    "run": "../tree-gen",
+    "take": 1,
+    "source_name": "generated.png",
+    "source_sha256": "c9d248301ae9986a5557a25bf19f745ac699897cc8075ffff54a93a02b4f15b5",
+    "media": {
+      "status": "ok",
+      "route": "local:codex-cli",
+      "sha256": "c9d248301ae9986a5557a25bf19f745ac699897cc8075ffff54a93a02b4f15b5",
+      "estimateUsd": 0.0,
+      "kind": "image",
+      "label": "Codex (local CLI)",
+      "model": "codex-image_gen",
+      "verifiedBefore": true
+    },
+    "media_cli_source": "sibling",
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        253.0,
+        3.0,
+        250.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.7593970427009964,
+      "distance_from_declared": 6.16
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.011526713920459057,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 377818
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

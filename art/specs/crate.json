@@ -1,0 +1,10 @@
+{
+  "name": "crate",
+  "finish": "hd",
+  "genre": "a bright side-scrolling 2D platformer",
+  "subject": "a wooden crate, single object",
+  "identity": "a sturdy square wooden crate made of warm light-brown planks, darker brown diagonal cross brace on the front face, small grey metal corner brackets, a few simple wood-grain lines",
+  "facing": "none",
+  "class": "prop",
+  "key": "magenta"
+}
