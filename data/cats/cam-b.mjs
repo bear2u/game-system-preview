@@ -1,0 +1,33 @@
+// 3단계 작업 단위: 카메라 (cam-b, 9개). 후처리 5개는 같은 2D 장면을 오프스크린에 그린 뒤 픽셀 단위로 실제 적용하고,
+// 안티앨리어싱 계열 4개는 80x45(또는 60x45) 작은 화면에 해석적 도형을 래스터화해 4배로 확대한 시뮬레이션이다.
+const cat = '카메라';
+
+export default [
+  { cat, term: '색수차', kind: 'real', demo: 'cam-chromatic',
+    watch: '같은 키 입력(→ 다음 ←)으로 주인공이 걷는 장면에서, ON은 픽셀마다 R 채널을 바깥으로, B 채널을 안쪽으로 중심 거리의 3.5%만큼 민다. 가운데는 0px, 좌우 끝은 5.6px(모서리 6.4px) 어긋나서 양쪽 검은 기둥과 전선에 빨강·파랑 테가 생기고, 노란 확대 창에서 OFF의 깨끗한 기둥과 비교된다. 주인공이 가운데에서 오른쪽 끝으로 걸어가면 주인공 자리의 어긋남이 1.3px에서 5.1px로 커진다.',
+    tests: ['shouldPushRedOutwardAndBlueInwardAtEdgeWhenChromatic'] },
+  { cat, term: '비네팅', kind: 'real', demo: 'cam-vignette',
+    watch: '같은 장면의 픽셀 밝기에 중심 거리의 제곱으로 줄어드는 계수를 곱한다. ON은 가운데(+) 100%, 모서리 35%라서 하늘 모서리가 눈에 띄게 어둡고 시선이 가운데로 모인다. 주인공이 가운데에서 오른쪽 끝(x=300)으로 걸어가면 주인공 자리 밝기가 97%에서 59%로 떨어지고, OFF는 어디서나 100%다.',
+    tests: ['shouldDarkenCornerToOneMinusStrengthAndKeepCenterWhenVignette'] },
+  { cat, term: '필름 그레인/센서 노이즈', kind: 'real', demo: 'cam-grain',
+    watch: '밤 장면에서 ON은 점선 창 안 픽셀에 3px 알갱이 노이즈를 더하고 10프레임마다 새로 뽑는다(GIF 용량 때문에 창과 갱신 주기를 줄였다). 진폭이 밝기에 따라 달라서 어두운 하늘은 ±60, 밝은 등불은 ±15로, 어두운 곳일수록 지글거림이 심하다. OFF의 밤하늘은 매끈하다.',
+    tests: ['shouldAddStrongerNoiseToDarkPixelsWhenGrain'] },
+  { cat, term: '렌즈 왜곡', kind: 'real', demo: 'cam-distortion',
+    watch: 'ON은 화면 픽셀마다 원본의 c+(p-c)(1+0.28r²)/(1.28) 자리를 읽는 배럴 왜곡이라 가운데는 조금 커지고 가장자리는 안쪽으로 눌린다. 노란 점선(원래 곧은 선 자리)과 비교하면 전선이 7.4px, 땅이 11.7px 휘고 양쪽 기둥도 활처럼 굽는다. 모서리는 모서리에 맞춰 빈 곳이 없고, OFF는 휨 0px이다.',
+    tests: ['shouldBowStraightLineTowardCenterAtEdgesWhenBarrel'] },
+  { cat, term: '할레이션', kind: 'real', demo: 'cam-halation',
+    watch: '노을 장면에서 밝기 190을 넘는 픽셀(해, 등불)만 골라 반경 4px로 좁게 흐린 뒤 붉은 주황(R 1 : G 0.35 : B 0.08)으로 더한다. 해 테두리 4px 바깥 픽셀이 R +31, G +11, B +2로 붉게 번지고 어두운 언덕 능선 위로 넘어오며, 확대 창의 등불도 붉은 테를 두른다. 화면 전체가 밝아지는 블룸과 달리 번짐이 좁고 붉다.',
+    tests: ['shouldAddRedGlowOnlyAroundBrightPixelsWhenHalation'] },
+  { cat, term: '이미지 안정성', kind: 'sim', demo: 'cam-stability',
+    watch: '80x45 작은 화면에 지붕, 0.44px 전선, 0.6px 기둥을 그려 4배로 확대한 시뮬레이션이다. → 를 누르는 동안 카메라가 프레임마다 0.1px씩 움직이고, 밝기가 0.5 이상 튄 픽셀(빨간 칸)을 센다. 픽셀마다 1점만 보는 OFF는 끊긴 전선이 매 프레임 5픽셀 이상, 9px 간격 기둥이 한꺼번에 바뀌는 프레임에는 86픽셀까지 깜빡여 누적 3,719번이고, 픽셀 면적을 64점으로 평균한 ON은 0번이다.',
+    tests: ['shouldFlickerFewerPixelsWhenFilteredThanPointSampled'] },
+  { cat, term: 'TAA(시간적 안티앨리어싱)', kind: 'sim', demo: 'cam-taa',
+    watch: '80x45 화면 시뮬레이션이다. ON은 프레임마다 Halton 지터로 픽셀 안 다른 자리 1점을 찍고 이력과 10%씩 섞는다. 가만히 있는 동안 계단 오차(64점 정답과의 차이)가 OFF 32~33%에서 ON 4~6%로 녹고 끊긴 전선이 회색 선으로 이어진다. → 로 마름모가 움직이면 이력 거부가 없어 떠난 자리에 잔상이 최대 48픽셀 남고, 멈추고 14프레임 뒤 0이 된다.',
+    tests: ['shouldConvergeToCoverageWhenAccumulatingJitteredSamples', 'shouldLeaveGhostWhereObjectWasWhenHistoryIsNotRejected'] },
+  { cat, term: 'TAAU/시간적 업스케일링', kind: 'sim', demo: 'cam-taau',
+    watch: '두 패널 모두 프레임마다 40x22(목표 80x44의 25%, 880픽셀)만 그리는 시뮬레이션이다. OFF는 같은 자리만 찍어 2배로 늘려서 80x44 네이티브 화면과 303픽셀이 계속 다르다. ON은 오른쪽 위 2x2 칸처럼 지터를 큰 화면 픽셀 4자리로 돌려 써 넣어서 다른 픽셀이 235 → 127 → 56 → 0개로 줄고, 4프레임 뒤 네이티브 1샘플과 똑같아진다(보이도록 1프레임을 26프레임 동안 보여 준다).',
+    tests: ['shouldMatchNativeAfterFourJitteredLowResFrames'] },
+  { cat, term: 'MSAA/FXAA/SMAA', kind: 'sim', demo: 'cam-aa',
+    watch: '60x45 화면을 세 방식으로 그린 시뮬레이션이다. 없음(1샘플)은 경계 오차 30~36%에 전선이 끊기고 카메라가 움직이면 깜빡임이 2,221번 쌓인다. MSAA 4x는 덮임을 4점으로 재서 오차 5~10%, 깜빡임 0번이다. 간이 FXAA는 완성 화면에서 대비가 큰 픽셀만 흐려 오차 14~22%로 줄지만, 샘플을 더 찍지 않아 끊긴 전선은 흐린 점선으로 남고 깜빡임도 1,352번이다. SMAA(경계 모양 패턴을 찾아 섞는 후처리)는 따로 그리지 않았다.',
+    tests: ['shouldGiveOnlyZeroOrOneWhenPointSampledAndQuarterStepsWithMsaa4', 'shouldBlendOnlyEdgePixelsWhenFxaa'] },
+];

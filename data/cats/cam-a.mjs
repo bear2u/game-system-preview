@@ -1,0 +1,32 @@
+// 3단계 작업 단위: 카메라 (cam-a, 9개). 같은 2D 게임 장면을 오프스크린 캔버스에 그린 뒤 픽셀 후처리를 실제로 적용한다.
+const cat = '카메라';
+
+export default [
+  { cat, term: '톤 매핑(ACES/AgX)', kind: 'sim', demo: 'cam-tonemap',
+    watch: '노을 장면의 HDR 값(하늘 0.3~2.2, 구름 1.6~4, 해 50, 예시 값)과 노출(×1)은 두 패널이 같고 마지막 곡선만 다르다(시뮬레이션). OFF 클램프는 1을 넘는 값을 전부 255로 잘라 하늘의 21%가 하얗게 날아가고 해 주변과 구름이 한 덩어리가 된다. ON ACES 근사 곡선은 같은 값을 부드럽게 눌러 날아간 픽셀이 1%(해 원판)뿐이고, 하늘을 지나는 탐침이 빨강 HDR 1.3을 OFF는 255, ON은 224로 보여 준다.',
+    tests: ['shouldKeepHdrValuesAboveOneDistinctWithAcesWhereClampFlattensThem', 'shouldRoundTripSrgbAndLinear'] },
+  { cat, term: '노출/눈 적응', kind: 'real', demo: 'cam-exposure',
+    watch: '주인공이 동굴(측정 평균 밝기 0.005)에서 바깥(1.02)으로 나갔다가 다시 들어온다. 매 프레임 화면 픽셀의 로그 평균을 재서 목표 노출(동굴 EV +5.1, 바깥 EV −2.5)을 정한다. OFF는 EV +1.5 고정이라 바깥은 하얗게 날아가고 동굴은 깜깜한 채로 남는다. ON은 나가는 순간 눈부셨다가 약 1.2초에 걸쳐 노출이 목표를 따라가고, 동굴로 돌아오면 어두웠다가 1초 뒤 EV +4.8까지 밝아진다(왼쪽 아래 EV 그래프).',
+    tests: ['shouldMeterLogAverageLuminanceAsGeometricMean', 'shouldMoveExposureGraduallyTowardMeteredTargetWithoutOvershoot'] },
+  { cat, term: '컬러 그레이딩/LUT', kind: 'real', demo: 'cam-lut',
+    watch: '같은 낮 장면의 화면 픽셀마다 8×8×8(512칸) 3D LUT를 삼선형 보간으로 읽어 색을 바꾼다. ON 앞 절반은 "따뜻한 노을" LUT, 뒤 절반은 "차가운 밤" LUT이고 왼쪽 아래에 LUT 표 자체가 보인다. 보석 픽셀 #6bdbfd가 OFF에서는 그대로, ON에서는 #79eec9(노을) → #4a83d4(밤)로 바뀐다.',
+    tests: ['shouldReturnInputColorFromIdentityLut', 'shouldInterpolateTrilinearlyBetweenLatticePointsOfGradingLut'] },
+  { cat, term: '화이트 밸런스', kind: 'real', demo: 'cam-white-balance',
+    watch: '방 조명이 백열등 → 형광등 → 흐린 낮 창빛으로 바뀐다. OFF는 기준이 주광(게인 1)에 고정이라 벽의 흰 종이가 (255, 242, 191) 노랑 → (224, 242, 219) 연두 → (226, 242, 255) 파랑으로 물든다. ON은 매 프레임 종이 픽셀을 재서 게인(백열등 R×0.71 B×1.69, 형광등 R×1.19 B×1.25, 창빛 R×1.16 B×0.79)을 곱해 종이가 늘 (242, 242, 242)이고, 액자 속 빨강·초록·파랑도 제 색을 유지한다.',
+    tests: ['shouldMakeWhitePaperNeutralUnderTungstenLightWithGains'] },
+  { cat, term: '물리 카메라(조리개, 셔터, ISO)', kind: 'concept', demo: 'cam-physical',
+    watch: '같은 장면을 EV100이 거의 같은 세 설정으로 찍는 개념 그림이다(효과는 실제 픽셀 처리, 노이즈 무늬는 용량 때문에 고정). 밝기는 셋 다 ×1.00~×1.04로 같고 부작용만 다르다: f/2 · 1/250초는 배경 흐림 7.0px(보케), f/8 · 1/15초는 달리는 블롭의 꼬리 28px, f/8 · 1/250초 · ISO 1600은 노이즈 ±4.8%(나머지 ±1.2%).',
+    tests: ['shouldKeepSameEv100WhenStopsAreTradedBetweenApertureShutterAndIso'] },
+  { cat, term: '피사계 심도/보케', kind: 'real', demo: 'cam-dof',
+    watch: '장면을 먼 배경 50m · 주인공 10m · 앞 풀 3m 레이어로 그리고, 초점 거리가 10m → 50m → 3m → 10m로 옮겨 간다. OFF 핀홀은 셋 다 흐림 0px이다. ON(f/2)은 초점 밖 레이어를 CoC 반경만큼 원판 흐림해 초점 10m일 때 배경 6.0px·앞 풀 9.0px(최대 9px로 제한), 50m일 때 주인공 6.0px로 흐려지고, 배경 가로등 전구와 앞쪽 보석은 동그란 보케 원판이 된다.',
+    tests: ['shouldGiveZeroBlurAtFocusDepthAndGrowWithDistanceAndOpenAperture', 'shouldSpreadPointLightIntoFlatDiskOfCocRadiusForBokeh'] },
+  { cat, term: '모션 블러', kind: 'real', demo: 'cam-motion-blur',
+    watch: '카메라는 고정이고 블롭이 달려와 멈췄다가 다시 달려 나가고, 주인공이 보석을 던진다. OFF는 셔터 한순간(1장)이라 빠른 블롭도 선명한 채 툭툭 건너뛴다. ON은 셔터 360°(프레임 시간 전체) 동안의 서브프레임 16장을 실제로 그려 평균해 속도 방향으로 꼬리가 생긴다: 블롭 9~22px/f → 꼬리 9~22px, 정점 부근 보석 6px/f → 6px. 멈춘 블롭과 주인공은 꼬리 0px로 선명하다.',
+    tests: ['shouldSmearMovingPixelIntoStreakAlongVelocityConservingEnergy'] },
+  { cat, term: '블룸/글레어', kind: 'real', demo: 'cam-bloom',
+    watch: '밤거리 HDR 화면(가로등 9, 네온 5, 보석 4, 창문 0.9)에서 휘도 1.0 넘는 픽셀을 센다: 네온이 꺼졌을 때 약 450~480개, 켜지면 약 990~1010개(주인공 위치에 따라 조금 바뀜). OFF는 톤 매핑만 해 등불이 흰 면으로 끝난다. ON은 그 픽셀만 추출(왼쪽 위 미리보기) → 반경 4px·12px 흐림 → 원본에 더해 빛이 번지고, 휘도 5 넘는 가로등에는 가로 30px 줄(글레어)이 생긴다. 문턱 아래 창문(0.9)은 추출되지 않는다.',
+    tests: ['shouldKeepOnlyLightAboveThresholdInBrightPass', 'shouldAddGlowAroundBrightLightButNotAroundDimPixel'] },
+  { cat, term: '렌즈 플레어', kind: 'real', demo: 'cam-flare',
+    watch: '해가 하늘을 가로지르다 등대 뒤로 숨었다 나온다. ON은 매 프레임 화면에서 휘도 10 넘는 픽셀을 찾아 무게중심을 광원 위치로 쓰고, 고스트 5개를 광원–화면 중심(+) 직선 위 반대편에 더한다(점선). 보이는 해 픽셀이 193/193일 때 세기 ×1.00, 등대에 가려 0/193이 되면 고스트도 사라진다. OFF는 같은 해에 고스트가 없다.',
+    tests: ['shouldFindBrightSourceCentroidAndCountOnlyUnoccludedPixels', 'shouldPlaceGhostsOnLineThroughCenterOppositeToLight'] },
+];
