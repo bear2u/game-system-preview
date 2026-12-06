@@ -30,6 +30,17 @@ test('shouldReportUnknownAndDuplicateTerms', () => {
   assert.match(r.errors.join('\n'), /원문에 없는 용어.*없는 용어/);
 });
 
+test('shouldNumberTermsInSourceOrderAcrossCategoriesAndNumberCategories', () => {
+  const src = [
+    { cat: '반응성', items: [{ term: 'A', def: 'a' }, { term: 'B', def: 'b' }] },
+    { cat: '카메라', items: [{ term: 'C', def: 'c' }] },
+  ];
+  const done = [{ cat: '카메라', term: 'C', kind: 'real', demo: 'cam-c', watch: 'w', tests: [] }];
+  const r = mergeTerms({ ...base, source: src, done });
+  assert.deepEqual(r.cats.map((c) => c.no), [1, 2]);
+  assert.deepEqual(r.cats.flatMap((c) => c.items.map((i) => [i.term, i.no, i.status])), [['A', 1, 'pending'], ['B', 2, 'pending'], ['C', 3, 'done']]);
+});
+
 test('shouldReportMissingTestStaleOrMissingGifAndBadKind', () => {
   const gifInfo = (id) => ({ 'resp-old': { exists: true, gifMtime: 1, demoMtime: 5 }, 'resp-none': { exists: false } }[id] || { exists: true, gifMtime: 2, demoMtime: 1 });
   const done = [

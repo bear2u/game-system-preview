@@ -167,8 +167,16 @@ footer{font-size:var(--fs-s);color:var(--mute);margin-top:var(--sp-7)}
 @media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}} /* ds-allow-hardcode: 중단점 */
 @media(max-width:600px){.row,.head{grid-template-columns:minmax(0,1fr)}.hero{display:none}} /* ds-allow-hardcode: 중단점 */
 @media(max-width:600px){table{font-size:var(--fs-xs)}th,td{padding:var(--sp-1)}.stack thead{display:none}.stack tr{display:grid;padding-block:var(--sp-2);border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:var(--sp-3);border:0;padding:var(--sp-1) 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mute);flex:none}} /* ds-allow-hardcode: 중단점 */
-.catsel{font:600 var(--fs-b) var(--font-t);min-height:var(--tap);padding:var(--sp-1) var(--sp-3);border-radius:var(--r-m);border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
-.catsel:focus-visible{outline:var(--rule) solid var(--real);outline-offset:2px} /* ds-allow-hardcode: 포커스 링 간격 */
+.catmenu{position:relative}
+.catmenu summary{font:600 var(--fs-b) var(--font-t);min-height:var(--tap);display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-1) var(--sp-3);border-radius:var(--r-m);border:1px solid var(--line);background:var(--bg);color:var(--ink);list-style:none}
+.catmenu summary::-webkit-details-marker{display:none}
+.catmenu summary::after{content:"▾";color:var(--mute)}
+.catmenu[open] summary::after{content:"▴"}
+.catmenu ul{position:absolute;top:100%;left:0;z-index:6;margin:var(--sp-1) 0 0;padding:var(--sp-1);list-style:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);max-height:70vh;overflow:auto;min-width:16em;box-shadow:0 var(--sp-1) var(--sp-4) color-mix(in srgb,var(--ink) 18%,transparent)} /* ds-allow-hardcode: 그림자 */
+.catmenu li a{display:flex;align-items:center;min-height:var(--tap-s);padding:0 var(--sp-3);border-radius:var(--r-s);color:var(--ink);text-decoration:none;white-space:nowrap}
+.catmenu li a:hover,.catmenu li a:focus-visible{background:var(--bg)}
+.catmenu li a[aria-current=true]{font-weight:800}
+.catmenu li a span{margin-left:auto;padding-left:var(--sp-4);color:var(--mute);font-size:var(--fs-s)}
 .cathead{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);align-items:baseline;margin-bottom:var(--sp-3)}
 .cathead .n{color:var(--mute);font-size:var(--fs-m)}
 .pending{margin-top:var(--sp-7)}
@@ -179,6 +187,18 @@ footer{font-size:var(--fs-s);color:var(--mute);margin-top:var(--sp-7)}
 .prow .sbar{margin:0;max-width:none}
 .prow .n{font-size:var(--fs-s);color:var(--mute);white-space:nowrap}
 .left{background:var(--line);color:var(--ink)}
+.card,.pending .t{scroll-margin-top:calc(var(--tap) + var(--sp-6))}
+.card h3{display:flex;gap:var(--sp-2);align-items:baseline}
+a.no{font:800 var(--fs-s) var(--font-t);color:var(--mute);text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+a.no:hover,a.no:focus-visible{color:var(--ink);text-decoration:underline}
+.card.hl,.t.hl{outline:var(--rule) solid var(--on);outline-offset:2px} /* ds-allow-hardcode: 강조 테두리 간격 */
+.jump{margin:0 0 var(--sp-5)}
+.jump h3{font-size:var(--fs-s);color:var(--mute);margin:0 0 var(--sp-2)}
+.jump ol{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-2);margin:0;padding:0;list-style:none;font-size:var(--fs-s)}
+.jump a,.jump span{display:inline-flex;align-items:center;min-height:var(--tap-s);padding:0 var(--sp-2);border-radius:var(--r-s);border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
+.jump a:hover,.jump a:focus-visible{border-color:var(--ink)}
+.jump span{color:var(--mute);border-style:dashed}
+.jump b{font-variant-numeric:tabular-nums;margin-right:var(--sp-1)}
 @media(max-width:600px){.prow{grid-template-columns:minmax(0,1fr) auto}.prow .sbar{grid-column:1/-1;grid-row:2}} /* ds-allow-hardcode: 중단점 */
 </style>
 </head>
@@ -199,7 +219,7 @@ footer{font-size:var(--fs-s);color:var(--mute);margin-top:var(--sp-7)}
 
 <div class="bar">
   <div class="wrap" role="group" aria-label="용어 고르기">
-    <select class="catsel" id="cat" aria-label="카테고리"></select>
+    <details class="catmenu" id="catmenu"><summary id="catSum" aria-label="카테고리 고르기"></summary><ul id="catList"></ul></details>
     <button class="chip" data-k="all" aria-pressed="true">전체</button>
     <button class="chip" data-k="real" aria-pressed="false">실제 동작</button>
     <button class="chip" data-k="sim" aria-pressed="false">시뮬레이션</button>
@@ -217,6 +237,7 @@ footer{font-size:var(--fs-s);color:var(--mute);margin-top:var(--sp-7)}
     <span><i class="sw" style="background:var(--sim)"></i>시뮬레이션: 원리를 2D로 줄여 흉내 냈다(네트워크, 3D 렌더링 등)</span>
     <span><i class="sw" style="background:var(--concept)"></i>개념 시각화: 직접 보여 줄 수 없어 개념 그림으로 설명한다</span>
   </div>
+  <nav class="jump" id="jump" aria-label="이 카테고리 용어 바로가기"><h3>바로가기</h3><ol id="jumpList"></ol></nav>
   <div class="grid" id="cards"></div>
   <p class="empty" id="empty" hidden>맞는 용어가 없습니다. 검색어를 지우거나 다른 분류를 골라 보세요.</p>
   <div class="pending" id="pending" hidden>
@@ -278,10 +299,11 @@ document.getElementById('nums').innerHTML = [
   [DATA.tests, '자동 테스트 통과'],
 ].map(([n, l]) => `<li><b>${esc(n)}</b><span>${esc(l)}</span></li>`).join('');
 
-const card = (t, i) => `<article class="card" data-k="${t.kind}">
+const link = (no) => `${location.origin}${location.pathname}#t-${no}`;
+const card = (t, i) => `<article class="card" id="t-${t.no}" data-k="${t.kind}">
   <img src="gifs/${esc(t.demo)}.gif" width="640" height="204" loading="${i < 2 ? 'eager' : 'lazy'}" alt="${esc(t.term)} 데모 GIF">
   <div class="body">
-    <div class="top"><h3>${esc(t.term)}</h3><span class="kind ${t.kind}">${KIND[t.kind]}</span><span class="cat">${esc(t.cat)}</span></div>
+    <div class="top"><h3><a class="no" href="#t-${t.no}" aria-label="${t.no}번 용어 바로가기 링크">${t.no}</a>${esc(t.term)}</h3><span class="kind ${t.kind}">${KIND[t.kind]}</span><span class="cat">${esc(t.cat)}</span><button class="copy" data-copy="${esc(link(t.no))}" data-label="링크 복사">링크 복사</button></div>
     <p>${esc(t.def)}</p>
     <p class="watch"><span class="lbl">GIF에서 볼 것</span>${esc(t.watch)}</p>
     <div class="ask"><p><span class="lbl">${t.ask ? 'AI에게 시킬 때' : '판단 기준'}</span>${esc(t.ask || t.judge)}</p>${t.ask ? `<button class="copy" data-copy="${esc(t.ask)}">복사</button>` : ''}</div>
@@ -289,10 +311,11 @@ const card = (t, i) => `<article class="card" data-k="${t.kind}">
   </div>
 </article>`;
 
-const sel = document.getElementById('cat');
-sel.innerHTML = DATA.cats.map((c) => {
+const menu = document.getElementById('catmenu');
+const catList = document.getElementById('catList');
+catList.innerHTML = DATA.cats.map((c) => {
   const n = c.items.filter((t) => t.status === 'done').length;
-  return `<option value="${esc(c.slug)}">${esc(c.cat)} (${n}/${c.items.length})</option>`;
+  return `<li><a href="#c-${esc(c.slug)}" data-slug="${esc(c.slug)}">${c.no}. ${esc(c.cat)}<span>${n}/${c.items.length}</span></a></li>`;
 }).join('');
 const cards = document.getElementById('cards');
 const q = document.getElementById('q');
@@ -305,35 +328,60 @@ const render = () => {
   const pool = s ? done.filter((t) => (t.term + ' ' + t.def + ' ' + t.cat).toLowerCase().includes(s)) : done.filter((t) => t.slug === c.slug);
   const shown = pool.filter((t) => kind === 'all' || t.kind === kind);
   cards.innerHTML = shown.map(card).join('');
-  document.getElementById('catTitle').textContent = s ? `“${q.value.trim()}” 검색 결과` : c.cat;
+  document.getElementById('catTitle').textContent = s ? `“${q.value.trim()}” 검색 결과` : `${c.no}. ${c.cat}`;
   const cn = c.items.filter((t) => t.status === 'done').length;
+  const jumpOff = s || cn === 0;
+  document.getElementById('jump').hidden = jumpOff;
+  document.getElementById('jumpList').innerHTML = jumpOff ? '' : c.items.map((t) => t.status === 'done'
+    ? `<li><a href="#t-${t.no}"><b>${t.no}</b>${esc(t.term)}</a></li>`
+    : `<li><span title="아직 만들지 않은 용어"><b>${t.no}</b>${esc(t.term)}</span></li>`).join('');
   document.getElementById('catN').textContent = s ? '모든 카테고리' : `${cn}/${c.items.length}개 완료`;
   document.getElementById('count').textContent = `${shown.length}개 표시`;
   document.getElementById('empty').hidden = shown.length > 0;
   const pend = s ? [] : c.items.filter((t) => t.status !== 'done');
   document.getElementById('pending').hidden = pend.length === 0;
-  document.getElementById('pendingList').innerHTML = pend.map((t) => `<span class="t ${esc(t.plan || 'concept')}">${esc(t.term)}</span>`).join('');
+  document.getElementById('pendingList').innerHTML = pend.map((t) => `<span class="t ${esc(t.plan || 'concept')}" id="t-${t.no}">${t.no}. ${esc(t.term)}</span>`).join('');
 };
 const go = (slug) => {
   if (!DATA.cats.some((c) => c.slug === slug)) slug = DATA.cats[0].slug;
-  cur = slug; sel.value = slug; render();
-};
-sel.addEventListener('change', () => { q.value = ''; location.hash = `c-${sel.value}`; });
-addEventListener('hashchange', () => { const m = /^#c-(.+)$/.exec(location.hash); if (m) { q.value = ''; go(m[1]); document.getElementById('terms').scrollIntoView(); } });
-for (const b of document.querySelectorAll('.chip')) b.addEventListener('click', () => {
-  kind = b.dataset.k;
-  for (const o of document.querySelectorAll('.chip')) o.setAttribute('aria-pressed', String(o === b));
+  cur = slug;
+  const c = DATA.cats.find((x) => x.slug === slug);
+  document.getElementById('catSum').textContent = `${c.no}. ${c.cat}`;
+  for (const a of catList.querySelectorAll('a')) a.setAttribute('aria-current', String(a.dataset.slug === slug));
   render();
-});
+};
+const setKind = (k) => {
+  kind = k;
+  for (const o of document.querySelectorAll('.chip')) o.setAttribute('aria-pressed', String(o.dataset.k === k));
+};
+const route = () => {
+  menu.open = false;
+  const c = /^#c-(.+)$/.exec(location.hash);
+  if (c) { q.value = ''; go(c[1]); document.getElementById('terms').scrollIntoView(); return; }
+  const t = /^#t-(\d+)$/.exec(location.hash);
+  const item = t && items.find((x) => x.no === Number(t[1]));
+  if (!item) { go(cur); return; }
+  q.value = ''; setKind('all'); go(item.slug);
+  const el = document.getElementById(`t-${item.no}`);
+  if (!el) return;
+  for (const o of document.querySelectorAll('.hl')) o.classList.remove('hl');
+  el.classList.add('hl');
+  el.scrollIntoView({ block: 'start' });
+};
+catList.addEventListener('click', () => { menu.open = false; });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+addEventListener('hashchange', route);
+for (const b of document.querySelectorAll('.chip')) b.addEventListener('click', () => { setKind(b.dataset.k); render(); });
 q.addEventListener('input', render);
 cards.addEventListener('click', async (e) => {
   const b = e.target.closest('.copy');
   if (!b) return;
+  const label = b.dataset.label || '복사';
   try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = '복사됨'; }
   catch { b.textContent = '복사 안 됨'; }
-  setTimeout(() => { b.textContent = '복사'; }, 1500);
+  setTimeout(() => { b.textContent = label; }, 1500);
 });
-go((/^#c-(.+)$/.exec(location.hash) || [])[1]);
+route();
 
 const COL = { real: 'var(--real)', sim: 'var(--sim)', concept: 'var(--concept)' };
 const INK = { real: 'var(--real-ink)', sim: 'var(--sim-ink)', concept: 'var(--concept-ink)' };
@@ -344,7 +392,7 @@ document.getElementById('total').innerHTML = ['real', 'sim', 'concept'].map((k) 
 document.getElementById('rows').innerHTML = DATA.cats.map((c) => {
   const d = c.items.filter((t) => t.status === 'done');
   const k = tally(d);
-  return `<div class="prow"><a href="#c-${esc(c.slug)}">${esc(c.cat)}</a>
+  return `<div class="prow"><a href="#c-${esc(c.slug)}">${c.no}. ${esc(c.cat)}</a>
   <div class="sbar">${['real', 'sim', 'concept'].map((x) => seg(x, k[x], c.items.length, false)).join('')}${left(c.items.length - d.length, c.items.length, false)}</div>
   <span class="n">${d.length}/${c.items.length} · 실제 ${k.real} · 시뮬 ${k.sim} · 개념 ${k.concept}</span></div>`;
 }).join('');

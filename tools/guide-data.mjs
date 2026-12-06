@@ -18,12 +18,15 @@ export function mergeTerms({ source, done, testNames, gifInfo }) {
     if (!g.exists) errors.push(`GIF 없음: ${d.demo}`);
     else if (g.gifMtime < g.demoMtime) errors.push(`GIF가 데모보다 오래됨: ${d.demo}`);
   }
-  const cats = source.map((c) => ({
+  let no = 0;
+  const cats = source.map((c, ci) => ({
     cat: c.cat,
+    no: ci + 1,
     items: c.items.map((s) => {
       const d = done.find((x) => norm(x.cat) === norm(c.cat) && norm(x.term) === norm(s.term));
       const text = { def: s.def, ...(s.ask ? { ask: s.ask } : {}), ...(s.judge ? { judge: s.judge } : {}) };
-      return d ? { ...d, ...text, term: s.term, cat: c.cat, status: 'done' } : { term: s.term, cat: c.cat, ...text, status: 'pending' };
+      no += 1;
+      return d ? { ...d, ...text, term: s.term, cat: c.cat, no, status: 'done' } : { term: s.term, cat: c.cat, no, ...text, status: 'pending' };
     }),
   }));
   return { cats, errors };
